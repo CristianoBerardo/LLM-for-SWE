@@ -71,11 +71,12 @@ before the model is trained. This involves modifying datasets or inputs to ensur
 \textbf{In-training stage}: In-training techniques focus on modifying the model's learning process to promote fairness. This occurs while the model is being trained, allowing real-time adjustments to reduce bias.
 
 \begin{itemize}
-\item \textbf{Loss function modification}: integrate fairness constraints or penalties into the loss function.
-\item \textbf{Selective fine-tuning}: fine-tune specific model parameters to reduce bias.
-\item \textbf{Adversarial training}: train the model to “unlearn” biases by introducing adversarial objectives.
-\item \textbf{Cost-sensitive training}: apply different weights to errors depending on their impact on underrepresented
-groups.
+  \item \textbf{Loss function modification}: integrate fairness constraints or penalties into the loss function.
+  \item \textbf{Selective fine-tuning}: fine-tune specific model parameters to reduce bias.
+  \item \textbf{Adversarial training}: train the model to “unlearn” biases by introducing adversarial objectives.
+  \item \textbf{Cost-sensitive training}: apply different weights to errors depending on their impact on underrepresented
+        groups.
+\end{itemize}
 
 \textbf{Post-processing mitigation}: Post-processing techniques adjust or filter the model's outputs
 after they are generated. These approaches are applied externally and are independent of the training process.
