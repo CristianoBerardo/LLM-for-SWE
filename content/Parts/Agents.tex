@@ -1,2 +1,795 @@
 \chapter{Agent Architectures}
 
+\begin{flushleft}
+  \begin{minipage}{0.65\linewidth}
+    In traditional LLM applications, the model follows a predetermined
+    control flow — a fixed sequence of steps before and after LLM calls.
+
+    For example, a Retrieval-Augmented Generation (RAG) system retrieves
+    relevant documents in response to a question and passes them to the LLM
+    to ground its response. While effective, this approach limits the model to a
+    static workflow, potentially restricting its problem-solving capabilities.
+
+  \end{minipage}%
+  \hfill
+  \begin{minipage}{0.3\linewidth}
+    \centering
+    \includegraphics[width=1\linewidth]{content/Parts/images/2026-12-06-16-30-34.png}
+  \end{minipage}
+\end{flushleft}
+
+\section{Agentic Behaviour in LLMs}
+
+\begin{flushleft}
+  \begin{minipage}{0.65\linewidth}
+    Agentic behaviour refers to the ability of an LLM-based system to
+    dynamically determine the actions required to achieve a given
+    objective.
+
+    Rather than following an entirely predefined sequence, the system
+    uses the LLM to select actions, invoke tools, interpret their results,
+    adapt its strategy and decide when the task is complete.
+
+    The degree of autonomy depends on the architecture, permissions
+    and constraints defined by the developer.
+
+
+  \end{minipage}%
+  \hfill
+  \begin{minipage}{0.3\linewidth}
+    \centering
+    \includegraphics[width=1\linewidth]{content/Parts/images/2026-12-06-16-31-29.png}
+  \end{minipage}
+\end{flushleft}
+
+\section{Why agentic concepts matter}
+
+Introducing agentic behavior into LLM workflows can have important
+advantages:
+
+\begin{itemize}
+  \item Enhanced Problem-Solving: Agents can tackle more complex tasks bychoosing the most appropriate actions.
+
+  \item Dynamic Control Flow: Agents are not limited to a fixed sequence of steps, allowing for more flexible and efficient processes.
+
+  \item Improved Efficiency: By deciding when enough information has been gathered, agents can reduce unnecessary computations.
+\end{itemize}
+
+
+
+
+\begin{flushleft}
+  \begin{minipage}{0.49\linewidth}
+
+    % \begin{table}[h!]
+    \renewcommand{\arraystretch}{1.6}
+    \centering
+    \begin{tabularx}{\textwidth}{X X}
+      \toprule
+      \textbf{Benefit}                      & \textbf{Trade-offs}                    \\
+      \midrule
+      Dynamic decision-making               & Less predictable execution             \\
+      Adaptation to unexpected situations   & More difficult debugging               \\
+      Autonomous execution of complex tasks & Higher computational costs and latency \\
+      Integration with external tools       & Additional security risks              \\
+      Reduced need for manual interrvation  & Need for monitoring and supervision    \\
+      \bottomrule
+    \end{tabularx}
+    % \end{table}
+
+  \end{minipage}%
+  \hfill
+  \begin{minipage}{0.49\linewidth}
+    \centering
+    \includegraphics[width=1\linewidth]{content/Parts/images/2026-12-06-16-46-36.png}
+  \end{minipage}
+\end{flushleft}
+
+\section{LLM Workflows and Prompt Chaining}
+
+An LLM workflow combines model calls, tools and conventional
+software components into a structured execution process.
+
+\textbf{Prompt chaining} is a workflow pattern in which a complex task is
+decomposed into multiple operations, with the output of one LLM call
+potentially becoming the input of another.
+
+\textbf{Workflows} can incorporate sequential execution, conditional
+branching, parallelisation and iterative refinement.
+
+The overall execution logic is explicitly defined by the developer.
+
+\subsection{LLM Chains}
+
+\begin{flushleft}
+  \begin{minipage}{0.65\linewidth}
+
+    Consider an LLM-based system designed to generate test cases
+    from a natural language requirements specification.
+
+    The task can be decomposed into three operations:
+
+    \begin{itemize}
+      \item Extract functional requirements from the specification.
+      \item Generate test cases for each requirement.
+      \item Review the generated test cases against the original specification.
+    \end{itemize}
+
+
+
+  \end{minipage}%
+  \hfill
+  \begin{minipage}{0.3\linewidth}
+    \centering
+    \includegraphics[width=1\linewidth]{content/Parts/images/2026-12-06-16-50-13.png}
+  \end{minipage}
+\end{flushleft}
+
+\subsection{Sequential Workflows}
+
+
+\begin{flushleft}
+  \begin{minipage}{0.65\linewidth}
+
+    In a sequential workflow, operations are executed in a predefined order.
+    The output of one operation can be passed to subsequent operations,
+    together with additional inputs or shared context.
+
+    This pattern is particularly suitable for tasks that can be decomposed
+    into well-defined, dependent subtasks.
+
+    Intermediate outputs can be validated before being passed to the next
+    operation, improving the reliability of the workflow.
+
+
+  \end{minipage}%
+  \hfill
+  \begin{minipage}{0.3\linewidth}
+    \centering
+    \includegraphics[width=1\linewidth]{content/Parts/images/2026-12-06-16-51-08.png}
+  \end{minipage}
+\end{flushleft}
+
+
+\section{Connecting Workflow Components: Structured Outputs}
+
+
+
+When multiple LLM calls are connected,
+intermediate outputs must be interpretable
+by subsequent components.
+
+
+Structured outputs allow developers to
+constrain model responses to predefined
+data formats, such as JSON schemas.
+
+
+This facilitates automated processing,
+validation and integration with conventional
+software components.
+
+
+Schema compliance, however, does not
+guarantee semantic correctness.
+
+
+\subsection{Parallelisation and Branching}
+
+
+\begin{flushleft}
+  \begin{minipage}{0.65\linewidth}
+
+
+    LLM workflows can execute multiple operations independently or
+    concurrently, before combining their results into a final output.
+
+    Parallelisation is particularly useful when subtasks do not depend
+    on one another or when multiple independent perspectives are
+    required.
+
+    An aggregation component collects, compares or combines the
+    intermediate results.
+
+  \end{minipage}%
+  \hfill
+  \begin{minipage}{0.3\linewidth}
+    \centering
+    \includegraphics[width=0.7\linewidth]{content/Parts/images/2026-12-06-16-52-12.png}
+  \end{minipage}
+\end{flushleft}
+
+Two common applications of parallelisation:
+
+\begin{itemize}
+  \item Sectioning: different LLM calls analyse different aspects of the same
+        problem, as in the diagram.
+
+  \item Voting: multiple LLM calls independently address the same problem, and
+        their answers are compared or aggregated.
+\end{itemize}
+
+\subsection{Routing}
+
+
+
+\begin{flushleft}
+  \begin{minipage}{0.65\linewidth}
+
+    Routing is a workflow pattern in which an input is classified and
+    directed to the most appropriate specialised processing
+    component.
+
+    A router can be implemented using conventional rules, a classifier
+    or an LLM.
+
+    Each destination component can use different prompts, models,
+    tools or execution strategies.
+
+    A fallback component can handle inputs that cannot be reliably
+    classified.
+
+  \end{minipage}%
+  \hfill
+  \begin{minipage}{0.3\linewidth}
+    \centering
+    \includegraphics[width=1\linewidth]{content/Parts/images/2026-12-06-16-53-54.png}
+  \end{minipage}
+\end{flushleft}
+
+\section{From Workflows/chains to Agents}
+
+\begin{flushleft}
+  \begin{minipage}{0.65\linewidth}
+
+    In conventional workflows, the developer defines the execution logic,
+    including the sequence of operations and possible execution paths.
+
+    In agentic systems, the LLM dynamically determines which actions to
+    perform based on the objective, the current state and the results of
+    previous actions.
+
+    Rather than executing a fully predefined process, the agent can adapt
+    its strategy during execution.
+
+    Agentic behaviour can therefore be understood as a spectrum of
+    autonomy rather than a binary distinction.
+
+    An LLM-based agent typically operates through an iterative execution
+    loop.
+
+    At each iteration, the agent evaluates the current state, selects an
+    action, executes it through an available tool and observes the result.
+
+    The observation becomes part of the context used to determine
+    subsequent actions.
+
+    The process continues until the objective is achieved, a stopping
+    condition is reached or human intervention is required.
+
+
+  \end{minipage}%
+  \hfill
+  \begin{minipage}{0.3\linewidth}
+    \centering
+    \includegraphics[width=1\linewidth]{content/Parts/images/2026-12-06-16-56-50.png}
+  \end{minipage}
+\end{flushleft}
+
+
+\begin{flushleft}
+  \begin{minipage}[t]{0.4\linewidth}
+    \centering
+
+    \includegraphics[width=1\linewidth]{content/Parts/images/2026-12-06-16-59-12.png}
+    \captionof{figure}{Workflows: Predefined Execution Logic}
+
+  \end{minipage}%
+  \hfill
+  \begin{minipage}[t]{0.4\linewidth}
+
+    \centering
+    \includegraphics[width=1\linewidth]{content/Parts/images/2026-12-06-16-59-37.png}
+    \captionof{figure}{Agents: Dynamic Execution Logic}
+
+  \end{minipage}
+\end{flushleft}
+
+\section{The Agentic Architecture}
+
+\begin{flushleft}
+  \begin{minipage}{0.65\linewidth}
+
+    The \textbf{Agent} is the central
+    decision-making component,
+    typically built around an
+    LLM, that orchestrates the
+    use of tools, memory and
+    planning mechanisms.
+    Based on the objective and
+    the current state of
+    execution, it determines
+    which actions to perform,
+    which tools to invoke and
+    whether additional planning
+    or information is required.
+  \end{minipage}%
+  \hfill
+  \begin{minipage}{0.3\linewidth}
+    \centering
+    \includegraphics[width=1\linewidth]{content/Parts/images/2026-12-06-17-02-08.png}
+  \end{minipage}
+\end{flushleft}
+
+\textbf{Tools} are external capabilities
+that extend the functionality of
+an LLM-based agent beyond text
+generation.
+They can include conventional
+software functions, external
+APIs, database queries, search
+engines, code execution
+environments or other LLMbased applications.
+The agent can select a tool,
+specify its input parameters and
+use the returned results to
+decide what to do next.
+
+
+\textbf{Memory} allows agents to retain
+and retrieve information across
+different execution steps or
+interactions.
+
+\textbf{Short-term memory} maintains
+information relevant to the
+current task, such as
+instructions, intermediate
+results, previous actions and tool
+responses.
+
+
+\textbf{Long-term memory} provides
+persistent storage of information
+that can be retrieved across
+different tasks or sessions, such
+as previous experiences, user
+preferences and domain-specific
+knowledge.
+
+
+The \textbf{Planning} module allows the
+agent to devise strategies for
+achieving an objective.
+Planning can involve
+decomposing complex tasks into
+smaller subgoals, identifying
+dependencies, determining the
+order of operations and
+selecting appropriate tools.
+Plans can be established before
+execution or dynamically revised
+based on intermediate results
+and observations.
+
+
+\textbf{Reflection} is a mechanism
+through which an agent
+evaluates its previous decisions,
+actions and results to identify
+potential errors and
+opportunities for improvement.
+Based on this evaluation, the
+agent may revise its strategy,
+refine its outputs or store
+relevant observations for future
+use.
+
+
+\textbf{Self-criticism} allows an agent to
+evaluate the quality of its own
+outputs, identify potential errors
+and propose improvements.
+For example, after generating a
+piece of code, an agent may
+review it to identify incorrect
+logic, missing functionality or
+potential vulnerabilities.
+The feedback can be used to
+refine the initial output through
+additional iterations.
+
+
+\textbf{Chain-of-Thought (CoT)} is a
+technique in which an LLM
+generates intermediate
+reasoning steps before
+producing a final answer.
+In agentic systems, intermediate
+reasoning can support planning,
+action selection and the
+decomposition of complex
+problems.
+
+
+\textbf{Subgoal decomposition} consists
+of breaking down a complex
+objective into smaller, more
+manageable tasks.
+The agent can identify
+dependencies between
+subgoals, determine their
+execution order and select
+appropriate tools or strategies
+for each of them.
+Individual subgoals can be
+revised or replanned when
+unexpected situations arise
+during execution.
+
+
+
+
+\begin{flushleft}
+  \begin{minipage}{0.65\linewidth}
+
+    The evaluator-optimiser pattern combines a
+    generation component with an evaluation
+    component.
+    The generator produces an initial output, while
+    the evaluator assesses its quality and provides
+    feedback.
+    If the output does not satisfy the evaluation
+    criteria, the generator produces a revised version
+    based on the feedback.
+    The process continues until the criteria are
+    satisfied or an iteration limit is reached.
+
+  \end{minipage}%
+  \hfill
+  \begin{minipage}{0.3\linewidth}
+    \centering
+    \includegraphics[width=0.5\linewidth]{content/Parts/images/2026-12-06-17-08-05.png}
+  \end{minipage}
+\end{flushleft}
+
+
+\section{How is agentic memory implemented?}
+
+\begin{flushleft}
+  \begin{minipage}{0.65\linewidth}
+
+    LLMs do not automatically retain information
+    across independent API calls.
+
+
+    Agent memory is typically managed by the
+    application through external storage and
+    context management mechanisms.
+
+
+    Short-term memory can be implemented
+    through conversation history and execution
+    state, while long-term memory can be
+    implemented through files, databases or
+    vector stores.
+
+
+    Relevant information is retrieved and included
+    in the context provided to the LLM.
+
+  \end{minipage}%
+  \hfill
+  \begin{minipage}{0.3\linewidth}
+    \centering
+    \includegraphics[width=1\linewidth]{content/Parts/images/2026-12-06-17-10-07.png}
+  \end{minipage}
+\end{flushleft}
+
+\subsection{Memory Storage}
+
+Memory storage allows the agent to retain information
+acquired during its execution, such as observations, tool
+results, intermediate outputs and previous interactions.
+When new information becomes available, the agent can
+add new memories, merge related information or
+replace outdated or incorrect records.
+Example: During the organisation of a workshop, the
+agent stores information about venues, rental costs and
+participant feedback.
+
+
+\subsection{Memory Reflection}
+
+Memory reflection transforms individual experiences stored in short-term memory into more general
+knowledge.
+The agent analyses previous observations, identifies recurring patterns and generates summaries or
+lessons that can be stored in long-term memory.
+This allows past experiences to inform future tasks without retaining every individual detail.
+
+
+\subsection{The memory model}
+Memory retrieval allows the agent to access previously stored information that is relevant to the current task.
+The retrieval mechanism selects useful information from both short-term and long-term memory and provides it to the LLM as additional context.
+This allows the agent to take previous experiences, observations and acquired knowledge into account when making new decisions.
+
+
+\section{External Knowledge Utilizatio}
+
+
+
+\begin{flushleft}
+  \begin{minipage}{0.65\linewidth}
+
+
+    In addition to retrieving information from memory, agents can access
+    external knowledge to support planning, decision-making and task
+    execution.
+
+
+    External knowledge can provide information that is missing from the
+    model's training data or the agent's memory, including up-to-date
+    information and domain-specific knowledge.
+
+
+    Agents can access external knowledge through database queries,
+    search engines, APIs and retrieval-augmented generation (RAG).s
+  \end{minipage}%
+  \hfill
+  \begin{minipage}{0.3\linewidth}
+    \centering
+    \includegraphics[width=1\linewidth]{content/Parts/images/2026-12-06-17-45-44.png}
+  \end{minipage}
+\end{flushleft}
+
+\subsection{Types of External Knowledge}
+
+
+Agents can access and process different types of external
+information, depending on the capabilities of the underlying
+models and available tools.
+
+\begin{itemize}
+  \item \textbf{Textual knowledge}: documents, technical specifications, articles and source code.
+  \item \textbf{Visual knowledge}: images, diagrams, screenshots and graphical interfaces.
+  \item \textbf{Audio knowledge}: speech recordings, conversations and audio signals.
+  \item \textbf{Structured knowledge}: databases, knowledge graphs and structured records.
+\end{itemize}
+
+
+\subsection{Utilization of Knowledge}
+
+\paragraph{Database and Knowledge Base Queries}
+Agents can access external knowledge by querying databases,
+knowledge graphs and other structured repositories.
+The agent can generate queries, retrieve relevant information and use the returned results to support its
+decisions.
+This approach is particularly useful when tasks require access to structured, domain-specific or frequently
+updated information.
+
+
+
+\paragraph{Web Interaction and API Calls}
+Agents can acquire external information by interacting with web resources and software services.
+
+\begin{itemize}
+  \item \textbf{Web search} allows agents to discover relevant online resources.
+  \item \textbf{Web scraping} enables the extraction of information from web pages.
+  \item \textbf{API calls} provide programmatic access to data and functionality exposed by external or internal software services.
+\end{itemize}
+
+These mechanisms can be exposed to the agent as callable tools.
+
+
+\section{Model Context Protocol (MCP)}
+The Model Context Protocol (MCP) is an open standard for connecting LLM-based applications
+to external tools, data sources and services.
+Without a common protocol, developers may need to implement a different integration for
+each external service.
+MCP provides a standardised interface through which applications can discover available
+capabilities, access resources and invoke tools.
+
+\begin{flushleft}
+  \begin{minipage}{0.65\linewidth}
+
+    MCP follows a host-client-server architecture.
+
+    \begin{itemize}
+      \item \textbf{Host}: the LLM-based application that manages the interaction with the model and external
+            capabilities.
+      \item \textbf{Client}: the component responsible for communication with an MCP server.
+      \item \textbf{Server}: a program that exposes capabilities through the MCP protocol.
+    \end{itemize}
+
+
+  \end{minipage}%
+  \hfill
+  \begin{minipage}{0.3\linewidth}
+    \centering
+    \includegraphics[width=1\linewidth]{content/Parts/images/2026-12-06-17-49-39.png}
+  \end{minipage}
+\end{flushleft}
+
+\subsection{Retrieval-Augmented Generation (RAG)}
+
+It combines information retrieval with LLM-based generation.
+Given an input query, a retrieval component identifies relevant information from an external knowledge
+source.
+The retrieved information is included in the context provided to the LLM, allowing it to generate a
+response grounded in external evidence.
+RAG enables the use of domain-specific, private or updated knowledge without retraining the underlying
+model.
+
+
+In conventional RAG, information retrieval typically occurs at a predefined stage of the generation process.
+
+
+\begin{flushleft}
+  \begin{minipage}{0.65\linewidth}
+
+
+    In \textbf{Agentic RAG}, the agent can dynamically decide whether to retrieve additional information, which
+    sources to consult and how to formulate retrieval queries.
+    The agent can evaluate the retrieved information and perform additional retrieval operations if the
+    available evidence is insufficient.
+
+
+  \end{minipage}%
+  \hfill
+  \begin{minipage}{0.3\linewidth}
+    \centering
+    \includegraphics[width=0.8\linewidth]{content/Parts/images/2026-12-06-17-50-38.png}
+  \end{minipage}
+\end{flushleft}
+
+
+\section{Utilization of Knowledge: Challenges}
+
+
+
+Access to external knowledge can improve the accuracy
+and relevance of an agent's decisions, but introduces
+additional challenges.
+
+\begin{itemize}
+  \item \textbf{Information quality}: external sources may contain incorrect, outdated or biased information.
+  \item \textbf{Retrieval quality}: the retrieval mechanism may return irrelevant or incomplete information.
+  \item \textbf{Interpretation}: the LLM may misunderstand or incorrectly combine retrieved information.
+  \item \textbf{Security}: external content may contain malicious instructions intended to manipulate the agent's behaviour.
+\end{itemize}
+
+
+\section{Reasoning and planning}
+
+
+\begin{flushleft}
+  \begin{minipage}{0.65\linewidth}
+
+    \subsection{One-Step Methods}
+
+    In one-step planning, the agent generates an
+    execution plan before starting the task.
+    The objective is decomposed into multiple
+    subtasks, identifying the operations required to
+    achieve the final goal.
+    The plan may specify the execution order,
+    dependencies between subtasks and alternative
+    solutions.
+    This approach is particularly suitable when the
+    required operations can be identified in advance.
+
+  \end{minipage}%
+  \hfill
+  \begin{minipage}{0.3\linewidth}
+    \centering
+    \includegraphics[width=0.8\linewidth]{content/Parts/images/2026-12-06-17-57-22.png}
+  \end{minipage}
+\end{flushleft}
+
+
+
+\begin{flushleft}
+  \begin{minipage}{0.65\linewidth}
+
+
+    \subsection{Multi-step method}
+
+
+    In multi-step planning, the agent progressively
+    develops its execution strategy throughout the
+    task.
+    At each iteration, the agent determines the next
+    operation based on the current objective,
+    previous actions and available observations.
+    Unlike upfront planning, the complete sequence
+    of operations does not need to be established
+    before execution.
+    This allows the agent to adapt its strategy when
+    new information or unexpected situations arise.
+
+
+  \end{minipage}%
+  \hfill
+  \begin{minipage}{0.3\linewidth}
+    \centering
+    \includegraphics[width=0.8\linewidth]{content/Parts/images/2026-12-06-17-59-46.png}
+  \end{minipage}
+\end{flushleft}
+
+\section{Agent interaction Schemes}
+
+
+\begin{flushleft}
+  \begin{minipage}{0.65\linewidth}
+
+    In cooperative multi-agent systems, multiple
+    agents collaborate to achieve a common
+    objective.
+    Agents may have specialised roles,
+    responsibilities, tools and areas of expertise.
+    They exchange information, coordinate their
+    activities and combine their results to
+    accomplish tasks that would otherwise be
+    assigned to a single agent.
+    Cooperation can follow a predefined execution
+    order or emerge dynamically through agent
+    interactions.
+  \end{minipage}%
+  \hfill
+  \begin{minipage}{0.3\linewidth}
+    \centering
+    \includegraphics[width=0.9\linewidth]{content/Parts/images/2026-12-06-18-00-29.png}
+  \end{minipage}
+\end{flushleft}
+
+
+\begin{flushleft}
+  \begin{minipage}{0.65\linewidth}
+    In adversarial multi-agent systems, agents
+    adopt competing or opposing objectives.
+    Each agent can evaluate, challenge or attempt
+    to identify weaknesses in the outputs and
+    strategies of other agents.
+    Adversarial interactions can be used to explore
+    alternative solutions, identify potential errors
+    and evaluate the robustness of generated
+    outputs.s
+
+  \end{minipage}%
+  \hfill
+  \begin{minipage}{0.3\linewidth}
+    \centering
+    \includegraphics[width=0.3\linewidth]{content/Parts/images/2026-12-06-18-00-52.png}
+  \end{minipage}
+\end{flushleft}
+
+
+\begin{flushleft}
+  \begin{minipage}{0.65\linewidth}
+    Mixed interaction combines cooperative and
+    adversarial behaviours within the same multi-agent
+    system.
+    Agents may collaborate towards a common
+    objective while adopting conflicting roles during
+    specific activities, such as evaluation, negotiation or
+    validation.
+    For example, agents may cooperate to develop a
+    solution while independently challenging its
+    correctness, security or quality.
+
+  \end{minipage}%
+  \hfill
+  \begin{minipage}{0.3\linewidth}
+    \centering
+    \includegraphics[width=1\linewidth]{content/Parts/images/2026-12-06-18-01-09.png}
+  \end{minipage}
+\end{flushleft}
+
+
+\section{Application of LLM multi agent systems}
+
+
+\begin{figure}[h!]
+  \centering
+  \includegraphics[width=0.6\linewidth]{content/Parts/images/2026-12-06-18-01-39.png}
+\end{figure}
