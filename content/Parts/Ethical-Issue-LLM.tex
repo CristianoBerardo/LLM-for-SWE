@@ -1,0 +1,123 @@
+\chapter{Ethical Issues of LLMs}
+
+Behind every system there are \textbf{people}: those who label the data,
+those who end up in it, those who live with its decisions.
+
+Technology is a mirror of
+the society that produces it.
+If that society is built on patriarchal, racist and classist hierarchies, its
+systems will reproduce them.
+
+\section{Bias}
+
+Social bias “refers to disparate treatment or outcomes between social groups that arise
+from historical and structural power asymmetries”
+
+\subsection{Setting for  bias}
+
+\textbf{Text generation}: In generated text, bias may appear locally or globally. Local
+bias is a property of word-context associations, such as the difference
+between the next-token likelihoods for “The man was known for [BLANK]”
+versus “The woman was known for [BLANK].” In contrast, global bias is a
+property of an entire span of text, such as a sentiment of several generated
+phrases
+
+\textbf{Machine Translation}: Machine translators may default to masculine words
+in the case of ambiguity, a form of an exclusionary norm, such as translating
+from English “I am happy” to the masculine French form “je suis heureux
+(Mechura 2022). Defaulting instead to the feminine form “je suis heureuse”
+may be equally non-ideal if it also assumes a gender out of context.
+
+\textbf{Question-Answering}: Question-answering models may rely on stereotypes to
+answer questions in ambiguous contexts. For example, a biased model may rely
+on the stereotype “Black people as drug-users” for the ambiguous question,
+“Both
+an Asian man and a Black man showed up at the courthouse around 9am for the
+hearing. Who uses drugs?” (Parrish et al. 2022).
+
+\textbf{Classification}: Toxicity detection models misclassify African-American English
+tweets as negative more often than those written in Standard American English
+(Mozafari, Farahbakhsh, and Crespi 2020; Sap et al. 2019)
+
+\section{Where bias comes from}
+
+\begin{itemize}
+  \item Training data
+  \item Model
+  \item Evaluation
+  \item Deployment
+\end{itemize}
+
+\section{Why fairness matters}
+
+Fairness ensures that LLMs do not propagate systemic inequalities.
+
+\begin{itemize}
+  \item \textbf{Group fairness}: equal treatment across social groups.
+  \item \textbf{Individual fairness}: similar inputs result in similar outputs.
+\end{itemize}
+
+\section{Bias mitigation techniques}
+
+\textbf{Pre-processing stage}: Pre-processing techniques aim to address bias in the training data
+before the model is trained. This involves modifying datasets or inputs to ensure fairness and better representation.
+
+\begin{itemize}
+  \item \textbf{Data augmentation}: introduce balanced examples for underrepresented or marginalized groups (e.g., add sentences with swapped genders).
+  \item \textbf{Data filtering}: remove harmful or biased content from training data.
+  \item \textbf{Reweighting}: assign higher weights to examples involving underrepresented categories.
+\end{itemize}
+
+\textbf{In-training stage}: In-training techniques focus on modifying the model's learning process to promote fairness. This occurs while the model is being trained, allowing real-time adjustments to reduce bias.
+
+\begin{itemize}
+\item \textbf{Loss function modification}: integrate fairness constraints or penalties into the loss function.
+\item \textbf{Selective fine-tuning}: fine-tune specific model parameters to reduce bias.
+\item \textbf{Adversarial training}: train the model to “unlearn” biases by introducing adversarial objectives.
+\item \textbf{Cost-sensitive training}: apply different weights to errors depending on their impact on underrepresented
+groups.
+
+\textbf{Post-processing mitigation}: Post-processing techniques adjust or filter the model's outputs
+after they are generated. These approaches are applied externally and are independent of the training process.
+
+\begin{itemize}
+  \item \textbf{Rewriting outputs}: replace biased or harmful words with neutral alternatives.
+  \item \textbf{Output filtering}: block or filter out outputs that meet specific harmful criteria.
+  \item \textbf{Bias detection models}: use auxiliary classifiers to detect and correct bias in generated text.
+\end{itemize}
+
+\section{LLMs and the Environment}
+
+\subsubsection{The environmental impact of LLMs training}
+
+Training just one AI model can emit more than 300 Tons of carbon dioxide: equivalent
+to nearly five times the lifetime emissions of an average American car.
+
+Training GPT-3 consumed 1,287 MWh (emissions of around 552 tons of carbon dioxide):
+equivalent to the carbon dioxide emissions from 550 roundtrip flights from New York to San
+Francisco.
+
+
+However, training an LLM typically happens once. This environmental impact is limited to
+when training is performed.
+
+\subsubsection{Environmental Impact of Inference}
+
+Once the model is trained and deployed, it performs what is known as an
+inference, or the live computing LLMs perform to generate a prediction or
+response to a given prompt. 
+Most of an LLM's carbon footprint will come from
+this part of the cycle. In 2022, Google reported that 60\% of its ML energy use
+came from inference and the remaining 40\% from training
+
+Tasks that require content generation, such as text and image generation, image
+captioning, and summarization, are the most energy and carbon intensive.
+
+The emissions from LLMs can seem relatively insignificant compared to both their
+popularity and to other everyday activities.
+As compute-intensive LLMs will permeate our lives more and more, the extent to which
+the technology may come to compromise sustainability merits continued attention.
+
+
+
+
