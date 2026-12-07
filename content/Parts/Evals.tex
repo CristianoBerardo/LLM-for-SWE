@@ -1,0 +1,1329 @@
+\chapter{Evaluations}
+
+The evaluation of LLM-based Software Engineering systems depends
+on:
+
+\begin{itemize}
+  \item The Software Engineering task being addressed.
+  \item The type of generated artefact (requirements, models, code, test cases).
+  \item The availability of a reference solution or ground truth.
+  \item The characteristics of the system, including its architecture, execution
+        process and resource consumption.
+\end{itemize}
+
+Evaluation metrics must be selected according to the objectives of the
+system and the properties we want to assess.
+
+
+
+\begin{flushleft}
+  \begin{minipage}{0.65\linewidth}
+
+    \renewcommand{\arraystretch}{1.3}
+    \centering
+    \begin{tabularx}{\textwidth}{X X}
+      \toprule
+      \textbf{Dimension} & \textbf{Evaluation objective}                                 \\
+      \midrule
+      Correctness        & Is the generated output correct?                              \\
+      Completeness       & Does the output cover all required information?               \\
+      Quality            & Does the output satisfy relevant quality criteria?            \\
+      Efficiency         & How much time and resources are required?                     \\
+      Reliability        & How consistent are the results across executions?             \\
+      Robustness         & How does the system respond to variations in the input?       \\
+      Safety             & Does the system respect security and operational constraints? \\
+      \bottomrule
+    \end{tabularx}
+
+
+
+  \end{minipage}%
+  \hfill
+  \begin{minipage}{0.3\linewidth}
+
+    \centering
+    \includegraphics[width=1\linewidth]{content/Parts/images/2026-12-07-09-58-16.png}
+    \captionof{figure}{Reference-based vs. Reference-free}
+
+  \end{minipage}
+\end{flushleft}
+
+
+\begin{flushleft}
+  \begin{minipage}{0.65\linewidth}
+
+    \renewcommand{\arraystretch}{1.3}
+    \centering
+    \begin{tabularx}{\textwidth}{X X X}
+      \toprule
+      \textbf{Method}             & \textbf{Description}                & \textbf{Example}     \\
+      \midrule
+      Rule-based evaluation       & Predefined rules and algorithms     & Syntax validation    \\
+      Execution-based evaluation  & Execution of generated artefacts    & Running unit tests   \\
+      Similarity-based evaluation & Comparison with reference artefacts & Semantic similarity  \\
+      Human evaluation            & Assessment by human reviewers       & Requirements quality \\
+      LLM-based evaluation        & Assessment using another LLM        & LLM-as-a-Judge       \\
+      \bottomrule
+    \end{tabularx}
+  \end{minipage}%
+  \hfill
+  \begin{minipage}{0.3\linewidth}
+    \centering
+    \includegraphics[width=1\linewidth]{content/Parts/images/2026-12-07-10-01-41.png}
+  \end{minipage}
+\end{flushleft}
+
+\section{Precision and Recall}
+
+Precision and recall measure the effectiveness of a requirements
+extraction system by comparing the extracted requirements against a
+reference set.
+
+We need to:
+
+\begin{itemize}
+  \item Define a reference set of requirements.
+  \item Establish the criteria for matching extracted and reference requirements.
+  \item Identify correct, incorrect and missing requirements.
+  \item Compute precision, recall and F1-score.
+\end{itemize}
+
+
+The evaluation depends on the quality of the reference set and the
+adopted matching criteria.
+
+
+\subsection{Precision}
+Precision measures the proportion of extracted requirements that
+correctly correspond to requirements in the reference set.
+
+\begin{itemize}
+  \item \textbf{True Positives (TP)}: extracted requirements that correctly match reference
+        requirements.
+  \item \textbf{False Positives (FP)}: extracted requirements that remain unmatched after
+        applying the matching criteria, including incorrect, unsupported or duplicate
+        requirements.
+\end{itemize}
+
+\begin{equation*}
+  \text{Precision} = \frac{TP}{TP + FP}
+\end{equation*}
+
+
+\subsection{Recall}
+
+Recall measures the proportion of reference requirements that are
+correctly identified by the extraction system.
+
+\begin{itemize}
+  \item \textbf{True Positives (TP)}: reference requirements that are correctly matched by
+        extracted requirements.
+  \item \textbf{False Negatives (FN)}: reference requirements that are not correctly identified
+        by the extraction system.
+\end{itemize}
+
+\begin{equation*}
+  \text{Recall} = \frac{TP}{TP + FN}
+\end{equation*}
+
+\section{Requirements matching criteria}
+
+
+To compute precision and recall, we need to establish explicit
+matching criteria.
+
+\begin{itemize}
+  \item \textbf{Semantic equivalence}: two requirements can match even if they use different
+        wording, provided that they express the same functionality and relevant
+        constraints.
+  \item \textbf{One-to-one matching}: when requirements are expressed at a comparable
+        level of granularity, each extracted requirement can be matched to at most
+        one reference requirement, and vice versa.
+  \item \textbf{Granularity}: extracted and reference requirements should be expressed at a
+        comparable level of detail.
+\end{itemize}
+
+
+The adopted matching criteria must be consistently applied
+throughout the evaluation.
+
+\paragraph{Precision and Recall: Example}
+\textbf{Scenario}: Extracting requirements for the role of a Visitor in a hiking
+platform
+
+
+
+\begin{flushleft}
+  \begin{minipage}{0.65\linewidth}
+    \textbf{Ground truth}:
+
+    \begin{itemize}
+      \item R1 --- Browse available hiking trails.
+      \item R2 --- View trail descriptions.
+      \item R3 --- Record fitness data.
+      \item R4 --- Filter trails by difficulty.
+    \end{itemize}
+
+    \textbf{Extracted by LLM}:
+
+
+    \begin{itemize}
+      \item E1 --- Display descriptions of hiking trails.
+      \item E2 --- Record fitness data.
+      \item E3 --- Send push notifications to users.
+    \end{itemize}
+
+
+  \end{minipage}%
+  \hfill
+  \begin{minipage}{0.3\linewidth}
+    \centering
+    \includegraphics[width=1\linewidth]{content/Parts/images/2026-12-07-10-11-59.png}
+  \end{minipage}
+\end{flushleft}
+
+\subsubsection{Calculation of Precision and Recall}
+
+\begin{equation*}
+  \text{Precision} = \frac{TP}{TP + FP} = \frac{2}{2 + 1} = \frac{2}{3} \approx 0.67
+\end{equation*}
+
+\begin{equation*}
+  \text{Recall} = \frac{TP}{TP + FN} = \frac{2}{2 + 2} = \frac{2}{4} = 0.5
+\end{equation*}
+
+\subsection{F1-Score}
+
+The F1-score is the harmonic mean of precision and recall.
+
+It combines the two metrics into a single measure, giving equal
+importance to precision and recall.
+
+The F1-score penalises systems that achieve high performance in one
+metric but low performance in the other.
+
+\begin{equation*}
+  F1 = 2 \cdot \frac{\text{Precision} \cdot \text{Recall}}{\text{Precision} + \text{Recall}}
+\end{equation*}
+
+\paragraph{Precision and Recall: Example (continued)}
+
+\begin{equation*}
+  F1 = 2 \cdot \frac{0.67 \cdot 0.5}{0.67 + 0.5} \approx 0.571
+\end{equation*}
+
+
+\begin{tcolorbox}
+  \textbf{Note}: F1-Score alone is not sufficient!
+\end{tcolorbox}
+
+
+\section{Precision and Recall: The challenge of variation}
+
+
+Computing precision and recall requires determining whether
+extracted and reference requirements correspond to the same
+functionality.
+
+
+Exact textual matching is often insufficient because semantically
+equivalent requirements may be expressed using different words or
+sentence structures.
+
+Conversely, requirements with very similar wording may express
+different functionalities or constraints.
+Textual similarity does not necessarily imply semantic equivalence.
+
+\begin{table}[h!]
+  \renewcommand{\arraystretch}{1.3}
+  \centering
+  \begin{tabularx}{\textwidth}{X X X}
+    \toprule
+    \textbf{Reference requirement}  & \textbf{Extracted requirement}          & \textbf{Equivalent?} \\
+    \midrule
+    View trail descriptions         & Display descriptions of hiking trails   & Yes                  \\
+    Record fitness data             & Delete fitness data                     & No                   \\
+    Filter trails by difficulty     & Filter trails by length                 & No                   \\
+    Allow visitors to browse trails & Allow registered users to browse trails & No, different actor  \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+
+\section{Approaches to Requirement Matching}
+
+
+
+\begin{flushleft}
+  \begin{minipage}{0.65\linewidth}
+    Different approaches can be adopted to determine whether extracted
+    and reference requirements are equivalent.
+
+
+    \begin{itemize}
+      \item \textbf{Exact matching}: compares the textual representation of requirements.
+      \item \textbf{Embedding-based matching}: compares vector representations of
+            requirements to estimate their semantic similarity.
+      \item \textbf{LLM-based matching}: uses an LLM to assess whether two requirements
+            express the same functionality.
+      \item \textbf{Human evaluation}: relies on human reviewers to determine semantic equivalence.
+    \end{itemize}
+
+
+  \end{minipage}%
+  \hfill
+  \begin{minipage}{0.3\linewidth}
+    \centering
+    \includegraphics[width=1\linewidth]{content/Parts/images/2026-12-07-10-16-59.png}
+  \end{minipage}
+\end{flushleft}
+
+\section{Cosine Similarity}
+
+Given the embedding vectors A and B of two requirements, cosine
+similarity is computed as the normalised dot product of the two
+vectors.
+
+\begin{itemize}
+  \item Cosine similarity ranges from -1 to 1 for non-zero vectors.
+  \item A higher cosine similarity indicates more similar vector directions, but
+        does not necessarily imply semantic equivalence.
+\end{itemize}
+
+\begin{equation*}
+  \text{Cosine similarity} = \frac{A \cdot B}{||A|| \cdot ||B||} = \frac{\sum_{i=1}^{n} A_i B_i}{\sqrt{\sum_{i=1}^{n} A_i^2} \cdot \sqrt{\sum_{i=1}^{n} B_i^2}}
+\end{equation*}
+
+\subsection{Precision and Recall: Example with cosine similarity}
+
+Requirement matching can be evaluated as a binary classification task
+over all extracted-reference requirement pairs.
+
+For each pair, the cosine similarity is compared against a threshold T.
+
+\begin{itemize}
+  \item Predicted match: cosine similarity $\geq$ T.
+  \item Predicted non-match: cosine similarity < T.
+\end{itemize}
+
+
+\newpage
+
+The predictions are compared against manually established semantic
+equivalence labels.
+
+\begin{table}[h!]
+  \renewcommand{\arraystretch}{1.3}
+  \centering
+  \begin{tabularx}{\textwidth}{X X X}
+    \toprule
+    \textbf{Unit of analysis} & \textbf{Requirement}              & \textbf{Requirement pair}         \\
+    \midrule
+    TP                        & Correctly extracted requirement   & Correctly identified match        \\
+    FP                        & Incorrectly extracted requirement & Incorrectly predicted match       \\
+    FN                        & Missing requirement               & Actual match incorrectly rejected \\
+    TN                        & Generally not defined             & Correctly rejected non-match      \\
+    Objective                 & Evaluate the extraction system    & Evaluate the matching mechanism   \\
+    Unit of analysis          & Requirement                       & Requirement pair                  \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+
+\begin{figure}[h!]
+  \centering
+  \includegraphics[width=0.8\linewidth]{content/Parts/images/2026-12-07-10-27-48.png}
+  \caption{Effect on threshold: T:0.30, 0.80, 0.95}
+\end{figure}
+
+Different similarity thresholds produce different classification results.
+
+The ROC curve illustrates the relationship between the True Positive Rate
+(TPR) and the False Positive Rate (FPR) across different thresholds.
+
+
+
+\begin{flushleft}
+  \begin{minipage}{0.65\linewidth}
+
+    \begin{itemize}
+      \item \textbf{True Positive Rate (TPR)}, is the proportion of actual positives that are correctly
+            identified.
+            \begin{equation*}
+              \text{TPR} = \frac{TP}{TP + FN} (  = \text{Recall} )
+            \end{equation*}
+      \item \textbf{False Positive Rate (FPR)}, is the proportion of actual negatives that are incorrectly
+            identified as positives.
+            \begin{equation*}
+              \text{FPR} = \frac{FP}{FP + TN}
+            \end{equation*}
+    \end{itemize}
+
+
+  \end{minipage}%
+  \hfill
+  \begin{minipage}{0.3\linewidth}
+    \centering
+    \includegraphics[width=1\linewidth]{content/Parts/images/2026-12-07-10-31-32.png}
+  \end{minipage}
+\end{flushleft}
+
+\newpage
+\section{Evaluation of the quality of requirements}
+
+Precision and recall assess the effectiveness of requirements extraction,
+but do not capture all the quality characteristics of the generated
+requirements.
+
+Requirements quality can be assessed at two levels:
+
+\begin{itemize}
+  \item Individual requirement quality: clarity, ambiguity, testability and
+        other individualproperties.
+  \item Specification quality: consistency, completeness and redundancy across
+        the entire set of requirements.
+\end{itemize}
+
+Quality assessment can be performed through human evaluation,
+automated rules or LLM-based evaluation, using explicitly defined criteria.
+
+\subsection{User Story Quality: INVEST}
+
+INVEST is a set of criteria used to assess the quality of user stories.
+
+
+\begin{itemize}
+  \item \textbf{Independent}: the user story minimises dependencies on other stories.
+  \item \textbf{Negotiable}: details can be discussed and refined.
+  \item \textbf{Valuable}: the story provides value to users or stakeholders.
+  \item \textbf{Estimable}: the implementation effort can be estimated.
+  \item \textbf{Small}: the story is sufficiently small to be implemented within an
+        iteration.
+  \item \textbf{Testable}: the fulfilment of the story can be verified.
+\end{itemize}
+
+\begin{table}[h!]
+  \renewcommand{\arraystretch}{1.3}
+  \centering
+  \begin{tabularx}{\textwidth}{X c c c c c c c}
+    \toprule
+    \textbf{}                                                                                                                      & \textbf{I} & \textbf{N} & \textbf{V} & \textbf{E} & \textbf{S} & \textbf{T} & \textbf{Score} \\
+    \midrule
+    As a visitor, I want to filter hiking trails based on difficulty so I can find trails that match my fitness level.             & 2          & 2          & 2          & 2          & 2          & 2          & 12/12          \\
+    As a local guide, I want to add new trails to the platform so visitors can explore more hiking options.                        & 2          & 1          & 2          & 1          & 1          & 2          & 9/12           \\
+    As a platform manager, I want to broadcast weather alerts for trails so that hikers can stay informed about potential dangers. & 2          & 1          & 2          & 2          & 2          & 2          & 11/12          \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+
+\subsection{SRS: Individual Requirement Quality}
+
+Individual requirements can be assessed according to different quality
+criteria:
+
+\begin{itemize}
+  \item \textbf{Unambiguity}: the requirement has a clear and unambiguous interpretation.
+  \item \textbf{Understandability}: the requirement is easily understood by its intendedreaders.
+  \item \textbf{Correctness}: the requirement accurately reflects stakeholder needs.
+  \item \textbf{Verifiability}: it is possible to verify whether the requirement has beensatisfied.
+  \item \textbf{Atomicity}: the requirement expresses a single obligation or
+        functionality.
+\end{itemize}
+
+\subsection{SRS: Requirements Specification Quality}
+
+A requirements specification can also be evaluated as a whole:
+
+\begin{itemize}
+  \item \textbf{Consistency}: requirements do not contradict each other.
+  \item \textbf{Non-redundancy}: requirements do not unnecessarily duplicate information.
+  \item \textbf{Completeness}: all relevant functionalities and constraints are specified.
+  \item \textbf{Conciseness}: necessary information is expressed without unnecessary
+        details.
+  \item \textbf{Traceability}: requirements can be linked to their sources and related artefacts.
+\end{itemize}
+
+\section{Defining an Evaluation Rubric}
+
+
+
+\begin{flushleft}
+  \begin{minipage}{0.47\linewidth}
+
+    An evaluation rubric defines the criteria and scoring rules used to
+    assess the quality of an artefact.
+
+    Each criterion should have an explicit description of the conditions
+    associated with each possible score.
+
+    A well-defined rubric improves the consistency, transparency and
+    reproducibility of the evaluation.
+
+
+  \end{minipage}%
+  \hfill
+  \begin{minipage}{0.47\linewidth}
+    \renewcommand{\arraystretch}{1.3}
+    \centering
+    \begin{tabularx}{\textwidth}{X l}
+      \toprule
+      \textbf{Criterion: Atomicity}                                   & \textbf{Score} \\
+      \midrule
+      The requirement expresses multiple independent functionalities. & 0              \\
+      The requirement expresses multiple related functionalities.     & 1              \\
+      The requirement expresses a single functionality.               & 2              \\
+      \bottomrule
+    \end{tabularx}
+  \end{minipage}
+\end{flushleft}
+
+
+
+
+\begin{table}[h!]
+
+  \renewcommand{\arraystretch}{1.3}
+  \centering
+  \begin{tabularx}{\textwidth}{X l}
+    \toprule
+    \textbf{Requirement}                                                                 & \textbf{Atomicity Score} \\
+    \midrule
+    The system shall allow visitors to search trails, book huts and record fitness data. & 0/2                      \\
+    The system shall allow visitors to search and filter hiking trails.                  & 1/2                      \\
+    The system shall allow visitors to filter hiking trails by difficulty.               & 2/2                      \\
+    \bottomrule
+  \end{tabularx}
+
+\end{table}
+
+
+\section{The INCOSE Guide to Writing Requirements}
+
+The Guide to Writing Requirements proposed by the International Council on
+Systems Engineering (INCOSE) is a worldwide reference for many sectors.
+
+The INCOSE Guide contains
+a set of 42 rules, these rules are divided in:
+
+\begin{itemize}
+  \item Rules for individual
+        requirements (yellow color in the table);
+  \item Rules for comprehensive specifications (green);
+\end{itemize}
+
+The rules map to the
+requirements quality
+criteria mentioned before
+(i.e., necessary, appropriate, unambiguous,
+complete, singular, feasible, verifiable,
+correct, comforming).
+
+\section{Evaluating Design}
+
+
+\begin{flushleft}
+  \begin{minipage}{0.65\linewidth}
+
+    \renewcommand{\arraystretch}{1.3}
+    \centering
+    \begin{tabularx}{\textwidth}{X X}
+      \toprule
+      \textbf{Model}       & \textbf{Elements to evaluate}                                     \\
+      \midrule
+      UML Class Diagram    & Classes, attributes, operations, relationships, multiplicities    \\
+      UML Sequence Diagram & Lifelines, messages, message ordering, combined fragments         \\
+      UML Use Case Diagram & Actors, use cases, associations, include and extend relationships \\
+      BPMN Process Model   & Activities, events, gateways, sequence flows, participants        \\
+      \bottomrule
+    \end{tabularx}
+  \end{minipage}%
+  \hfill
+  \begin{minipage}{0.3\linewidth}
+    \centering
+    \includegraphics[width=1\linewidth]{content/Parts/images/2026-12-07-11-05-43.png}
+  \end{minipage}
+\end{flushleft}
+
+\section{Syntactic Validity}
+Syntactic validity measures whether a generated model complies with the
+rules of its modelling language.
+
+Examples of syntactic validation include:
+
+\begin{itemize}
+  \item Checking whether the generated model can be parsed.
+  \item Verifying the presence of mandatory modelling elements.
+  \item Checking whether relationships connect compatible elements.
+  \item Verifying conformance to the underlying metamodel.
+\end{itemize}
+
+A syntactically valid model is not necessarily semantically correct.
+
+\begin{equation*}
+  \text{Validity Rate} = \frac{\text{Number of syntactically valid models}}{\text{Total number of generated models}} \times 100
+\end{equation*}
+
+
+\begin{figure}
+  \centering
+  \includegraphics[width=0.47\linewidth]{content/Parts/images/2026-12-07-11-21-19.png}
+  \caption{Syntactic Validity vs Semantic Correctness}
+\end{figure}
+
+
+\section{Structural Evaluation}
+
+Structural evaluation assesses how modelling elements are organised
+and connected within a generated model.
+
+
+
+
+\begin{flushleft}
+  \begin{minipage}{0.65\linewidth}
+    \begin{itemize}
+      \item Reference-based evaluation: identifies missing, incorrect or redundant
+            elements and relationships by comparing the generated model against a
+            reference model.
+
+      \item Reference-free evaluation: assesses structural properties such as
+            complexity, coupling, cohesion and potential design violations.
+    \end{itemize}
+
+    The applicable metrics depend on the modelling language and the
+    purpose of the model.
+
+  \end{minipage}%
+  \hfill
+  \begin{minipage}{0.3\linewidth}
+    \centering
+    \includegraphics[width=1\linewidth]{content/Parts/images/2026-12-07-11-23-54.png}
+  \end{minipage}
+\end{flushleft}
+
+
+\subsection{Precision and Recall}
+
+Precision, recall and F1-score can be computed separately for
+different types of modelling elements.
+
+
+
+\begin{flushleft}
+  \begin{minipage}{0.65\linewidth}
+
+    For example, when evaluating a generated UML class diagram, we can
+    independently assess classes, attributes, operations and relationships.
+
+
+    The matching criteria must consider both the semantic meaning of
+    the elements and their structural properties.
+
+
+    Multiple structurally different models may correctly represent the
+    same domain.
+
+  \end{minipage}%
+  \hfill
+  \begin{minipage}{0.3\linewidth}
+    \centering
+    \includegraphics[width=1\linewidth]{content/Parts/images/2026-12-07-11-24-56.png}
+  \end{minipage}
+\end{flushleft}
+
+\subsection{Quality issues with design}
+
+
+\begin{table}[h!]
+  \renewcommand{\arraystretch}{1.3}
+  \centering
+  \begin{tabularx}{\textwidth}{X X X X}
+    \toprule
+    \textbf{}                & \textbf{Syntactic Quality}                                                            & \textbf{Semantic Quality}                                                   & \textbf{Pragmatic Quality}                                                          \\
+    \midrule
+    \textbf{Use Case Models} & Inappropriate use case names (such as not beginning with an action verb)              & Invalid relationship (include, extend, or generalization) between use cases & Poor layout of use case diagram                                                     \\
+                             & Invalid notation in use case diagram                                                  & Incomplete scenario description                                             & Presence of implementation details (such as user interface) in use case description \\
+    \textbf{Domain Models}   & Missing cardinality details for associations                                          & Incorrect cardinality specification                                         & Redundant attributes and associations                                               \\
+                             & Inappropriate naming of classes and associations                                      & Used aggregation in place of association                                    & Specialization with little distinction among subclasses                             \\
+    \textbf{Dynamic Models}  & Improper positioning of classes and/or objects along the timeline in sequence diagram & Incomplete specification of message parameters                              & Inappropriate delegation of responsibilities                                        \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+
+\section{Evaluating Code Generation}
+
+
+\begin{figure}[h!]
+  \centering
+  \includegraphics[width=0.47\linewidth]{content/Parts/images/2026-12-07-11-26-10.png}
+\end{figure}
+
+
+\subsection{Functional correctness}
+
+
+\begin{flushleft}
+  \begin{minipage}{0.65\linewidth}
+
+    Functional correctness assesses whether the generated code
+    implements the expected behaviour.
+
+
+    Execution-based evaluation uses a test suite to verify the behaviour of
+    the generated implementation against expected results.
+
+
+    The reliability of the evaluation depends on the quality, completeness
+    and correctness of the test suite.
+
+
+    Passing all available tests provides evidence of functional correctness,
+    but does not guarantee the absence of defects.
+
+  \end{minipage}%
+  \hfill
+  \begin{minipage}{0.3\linewidth}
+    \centering
+    \includegraphics[width=1\linewidth]{content/Parts/images/2026-12-07-11-27-16.png}
+  \end{minipage}
+\end{flushleft}
+
+\subsubsection{Test Pass Rate}
+
+The test pass rate measures the proportion of test cases successfully
+passed by a generated implementation.
+
+
+A higher test pass rate indicates greater compliance with the
+expected behaviour covered by the test suite.
+
+
+However, passing most tests does not necessarily mean that the
+implementation is acceptable.
+
+
+\begin{equation*}
+  \text{Test Pass Rate} = \frac{\text{Number of passed test cases}}{\text{Total number of test cases}} \times 100
+\end{equation*}
+
+
+
+
+
+\begin{flushleft}
+  \begin{minipage}{0.47\linewidth}
+
+    \paragraph{Example}
+
+
+    Task: Generate a Python function that computes the factorial of a
+    non-negative integer and raises a ValueError for negative integers.
+
+    An independent test suite is prepared to evaluate the generated
+    implementation
+
+  \end{minipage}%
+  \hfill
+  \begin{minipage}{0.47\linewidth}
+    \renewcommand{\arraystretch}{1.3}
+    \centering
+    \begin{tabularx}{\textwidth}{X X X}
+      \toprule
+      \textbf{Test case} & \textbf{Input} & \textbf{Expected result} \\
+      \midrule
+      TC1                & 5              & 120                      \\
+      TC2                & 0              & 1                        \\
+      TC3                & $-1$           & ValueError               \\
+      \bottomrule
+    \end{tabularx}
+  \end{minipage}
+\end{flushleft}
+
+\subsubsection{Pass@K}
+
+
+
+\begin{flushleft}
+  \begin{minipage}{0.65\linewidth}
+    Pass@k evaluates the ability of an LLM to generate at least one
+    correct implementation within k generated solutions.
+    A solution is considered correct if it passes all the evaluation tests.
+
+
+    Pass@1: probability that a single generated solution passes all tests.
+    Pass@k: probability that at least one of k generated solutions passes
+    all tests.
+
+    Unlike the test pass rate, Pass@k considers each implementation as
+    either correct or incorrect.
+
+  \end{minipage}%
+  \hfill
+  \begin{minipage}{0.3\linewidth}
+    \centering
+    \includegraphics[width=1\linewidth]{content/Parts/images/2026-12-07-11-31-38.png}
+  \end{minipage}
+\end{flushleft}
+
+
+
+To estimate Pass@k, we generate n candidate solutions for each
+programming task and count how many of them pass all evaluation
+tests.
+
+Let n be the number of generated solutions, c the number of correct
+solutions and k the number of attempts considered.
+
+\begin{equation*}
+  \text{Pass@}k = \mathbb{E}_{tasks} \left[ 1 - \frac{\binom{n-c}{k}}{\binom{n}{k}} \right]
+\end{equation*}
+
+
+\subsection{Code Generation Benchmarks}
+
+
+
+\begin{flushleft}
+  \begin{minipage}{0.3\linewidth}
+
+    Code generation benchmarks provide standardised programming
+    tasks and evaluation procedures to compare the performance of
+    different LLMs.
+
+
+    A benchmark typically includes a set of programming problems, task
+    specifications and test suites.
+
+
+    Generated implementations are executed against the available tests,
+    and their performance is evaluated using metrics such as Pass@1 and
+    Pass@k.
+
+  \end{minipage}%
+  \hfill
+  \begin{minipage}{0.65\linewidth}
+    \renewcommand{\arraystretch}{1.3}
+    \centering
+    \begin{tabularx}{\textwidth}{X X}
+      \toprule
+      \textbf{Benchmark} & \textbf{Evaluation task}                                        \\
+      \midrule
+      HumanEval          & Python function generation from natural language specifications \\
+      MBPP               & Python programming problems                                     \\
+      EvalPlus           & Function generation with extended test suites                   \\
+      LiveCodeBench      & Programming problems collected over time                        \\
+      SWE-bench          & Resolution of real software repository issues                   \\
+      \bottomrule
+    \end{tabularx}
+  \end{minipage}
+\end{flushleft}
+
+
+\section{Static Code Quality Metrics}
+
+
+Static code quality metrics assess properties of source code without
+executing it.
+
+They can provide quantitative indicators of code size, complexity and
+maintainability, and help identify potential quality issues.
+
+Static analysis tools can also detect coding rule violations, code smells
+and potential security vulnerabilities.
+
+These metrics complement functional correctness evaluation but
+cannot replace it.
+
+\subsection{Cyclomatic Complexity}
+
+
+\textbf{Cyclomatic Complexity} (CC) measures the number of linearly
+independent paths through a program's control flow graph.
+
+It provides an indication of the complexity of the control flow and can
+help identify code that may require more testing and maintenance
+effort.
+
+Higher cyclomatic complexity does not necessarily imply incorrect or
+poor-quality code.
+
+\begin{equation*}
+  CC = E - N + 2P
+\end{equation*}
+
+Where:
+
+\begin{itemize}
+  \item E = Number of edges in the flow graph.
+  \item N = Number of nodes in the flow graph.
+  \item P = Number of connected components (typically, P = 1 for a single program).
+\end{itemize}
+
+Alternatively, for a single function, it can be simplified to counting
+decision points (such as if, while, for, etc.) and using:
+
+\begin{equation*}
+  CC = E - N + 2
+\end{equation*}
+
+
+\begin{figure}[h!]
+  \centering
+  \includegraphics[width=0.47\linewidth]{content/Parts/images/2026-12-07-11-40-03.png}
+  \caption{Example of a control flow graph for calculating cyclomatic complexity.}
+\end{figure}
+
+\subsection{Maintainability Index}
+
+
+
+The Maintainability Index (MI) is a composite metric used to
+estimate source code maintainability.
+
+
+It combines different code properties, including code size, cyclomatic
+complexity and Halstead Volume.
+
+
+Higher values generally indicate better estimated maintainability.
+
+
+Different tools may implement different versions of the
+Maintainability Index, affecting the interpretation and comparability
+of the results.
+
+\begin{equation*}
+  \text{MI} = 171 - 5.2 \cdot \ln(HV) - 0.23 \cdot CC - 16.2 \cdot \ln(LOC)
+\end{equation*}
+
+Interpretation:
+
+\begin{itemize}
+  \item \textbf{between 0 and 20}: Very hard to maintain. The code is complex, hard to
+        read, and may require frequent changes and fixes.
+  \item \textbf{between 20 and 40}: Hard to maintain. Code may be overly complex, and developers may face difficulties when working on it.
+  \item \textbf{between 40 and 60}: Maintainable with some effort. It's still
+        understandable, but it may require some effort to make changes or expand functionality.
+  \item \textbf{between 60 and 80}: Good maintainability. Code is understandable and maintainable, but might require occasional clean-up.
+  \item \textbf{between 80 and 100}: Excellent maintainability. The code is clean, easy
+        to maintain, and highly readable.
+  \item \textbf{above 100}: Exceptional maintainability. Code is extremely simple, easy
+        to modify, and well-structured.
+\end{itemize}
+
+\subsection{Halstead Volume}
+
+\begin{equation*}
+  \text{HV} = (N1_ + N_2) \cdot \log_2(n1 + n2)
+\end{equation*}
+
+Where:
+
+\begin{itemize}
+  \item $N_1$: The number of distinct operators in the code.
+
+  \item $N_2$: The number of distinct operands in the code.
+
+  \item $n_1$: Total number of operator occurrences.
+
+  \item $n_2$: Total number of operand occurrences.
+\end{itemize}
+
+
+\textbf{Higher Volume} indicates more complexity and larger code, requiring more
+effort to understand and maintain.
+
+\textbf{Lower Volume} suggests simpler, more concise code.
+
+\subsection{Static Analysis Tools}
+
+Different static analysis tools assess different properties of the
+generated code.
+
+Multiple tools can be combined to obtain a more comprehensive
+evaluation.
+
+\begin{table}[h!]
+  \renewcommand{\arraystretch}{1.3}
+  \centering
+  \begin{tabularx}{\textwidth}{X X}
+    \toprule
+    \textbf{Tool} & \textbf{Supported analyses}                                               \\
+    \midrule
+    Radon         & Cyclomatic complexity, maintainability index, Halstead metrics, LOC, SLOC \\
+    Pylint        & Coding conventions, potential bugs, code quality issues                   \\
+    SonarQube     & Code smells, duplication, maintainability and security issues             \\
+    Bandit        & Potential security vulnerabilities in Python code                         \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\newpage
+\subsection{Runtime Performance Quality Metrics}
+
+Functionally correct implementations generated by different LLMs
+may exhibit significantly different runtime performance.
+
+\begin{table}[h!]
+  \renewcommand{\arraystretch}{1.3}
+  \centering
+  \begin{tabularx}{\textwidth}{X X X}
+    \toprule
+    \textbf{Metric}   & \textbf{Description}                            & \textbf{Unit} \\
+    \midrule
+    Execution time    & Time required to complete a task                & ms, s         \\
+    Throughput        & Number of operations completed per unit of time & operations/s  \\
+    Peak memory usage & Maximum memory used during execution            & MB            \\
+    CPU time          & Processor time consumed during execution        & ms, s         \\
+    Error rate        & Proportion of operations resulting in errors    & \%            \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+
+
+\begin{flushleft}
+  \begin{minipage}{0.65\linewidth}
+
+
+    \paragraph{Runtime Performance: Example}
+    Task: Determine whether a list contains duplicate elements
+
+  \end{minipage}%
+  \hfill
+  \begin{minipage}{0.3\linewidth}
+    \centering
+    \includegraphics[width=1\linewidth]{content/Parts/images/2026-12-07-12-22-10.png}
+  \end{minipage}
+\end{flushleft}
+
+
+\subsection{Code-Specific Similarity Metrics}
+
+
+
+Generated code can be evaluated by measuring its similarity to a
+reference implementation.
+
+
+Text-based similarity metrics compare the tokens or textual
+representation of two implementations.
+
+
+However, functionally equivalent implementations may have very
+different textual and structural representations.
+
+
+Code-specific similarity metrics also consider properties such as
+syntax and data flow.
+
+
+Example: in python, return x*x is equivalent to x**2
+
+
+\subsection{CodeBLEU}
+
+
+
+\begin{flushleft}
+  \begin{minipage}{0.65\linewidth}
+
+    CodeBLEU extends BLEU by incorporating code-specific syntactic and
+    semantic information.
+
+    \begin{itemize}
+      \item N-gram match: measures token sequence overlap.
+      \item Weighted n-gram match: assigns different weights to tokens, giving more importance to programming language keywords.
+      \item AST match: compares the syntactic structures of the implementations.
+      \item Data-flow match: compares data dependencies within the implementations.
+    \end{itemize}
+
+
+  \end{minipage}%
+  \hfill
+  \begin{minipage}{0.3\linewidth}
+    \centering
+    \includegraphics[width=1\linewidth]{content/Parts/images/2026-12-07-12-24-26.png}
+  \end{minipage}
+\end{flushleft}
+
+\section{Human evaluation of Generated Code}Human evaluation of Generated Code
+
+Human reviewers can assess properties of generated code that are
+difficult to capture through automated metrics.
+To improve the reliability of human evaluation:
+
+\begin{itemize}
+  \item Define explicit evaluation criteria and scoring rubrics.
+  \item Hide the identity of the models that generated the code.
+  \item Randomise the presentation order of the implementations.
+  \item Involve multiple independent reviewers.
+  \item Assess the agreement between reviewers.
+\end{itemize}
+
+
+\subsection{Qualitative Code Assessment}
+
+
+\begin{table}[h!]
+  \renewcommand{\arraystretch}{1.3}
+  \centering
+  \begin{tabularx}{\textwidth}{X X}
+    \toprule
+    \textbf{Criterion} & \textbf{Evaluation question}                          \\
+    \midrule
+    Readability        & Is the code easy to understand?                       \\
+    Naming             & Are identifiers meaningful and consistent?            \\
+    Modularity         & Is the code appropriately decomposed?                 \\
+    Documentation      & Is the necessary information documented?              \\
+    Maintainability    & Can the code be easily modified or extended?          \\
+    Simplicity         & Does the implementation avoid unnecessary complexity? \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+
+\section{Evaluating Test Case generation}
+
+
+\subsection{Test Coverage}
+
+
+\begin{flushleft}
+  \begin{minipage}{0.3\linewidth}
+
+    Test coverage measures the extent to which a software artefact is
+    exercised by a test suite.
+
+    Different coverage criteria can be adopted depending on the
+    evaluation objectives.
+
+    High coverage indicates that a large portion of the software is
+    exercised, but does not guarantee that its behaviour is correctly
+    verified.
+
+  \end{minipage}%
+  \hfill
+  \begin{minipage}{0.65\linewidth}
+    \renewcommand{\arraystretch}{1.3}
+    \centering
+    \begin{tabularx}{\textwidth}{X X}
+      \toprule
+      \textbf{Coverage criterion} & \textbf{What is measured}                           \\
+      \midrule
+      Statement coverage          & Proportion of executed statements                   \\
+      Branch coverage             & Proportion of exercised control-flow branches       \\
+      Function coverage           & Proportion of invoked functions                     \\
+      Requirements coverage       & Proportion of requirements exercised by tests       \\
+      API coverage                & Proportion of exercised API endpoints or operations \\
+      \bottomrule
+    \end{tabularx}
+  \end{minipage}
+\end{flushleft}
+
+
+
+
+\begin{equation*}
+  \text{Coverage} = \frac{\text{Number of covered elements}}{\text{Total number of elements}} \times 100
+\end{equation*}
+
+
+
+\begin{figure}
+  \centering
+  \includegraphics[width=0.6\linewidth]{content/Parts/images/2026-12-07-12-41-23.png}
+\end{figure}
+
+
+\subsection{Test Pass Rate}
+
+
+Measures the proportion of executed tests that pass against the
+system under test.
+
+An executable test is not necessarily a passing test, and a passing test
+is not necessarily a correct test.
+
+\begin{equation*}
+  \text{Test Pass Rate} = \frac{\text{Number of passed test cases}}{\text{Total number of executed test cases}} \times 100
+\end{equation*}
+
+\subsection{Execution success rate}
+
+In this case we start from the perspective that the \textbf{reference code is
+  correct}.
+
+
+Typical when we create test cases with the purpose of \textbf{regression
+  testing}
+
+\begin{tcolorbox}
+  \textbf{NOTE:}  Regression testing is a software testing practice that ensures recent changes
+  to the codebase, such as bug fixes, feature updates, or refactoring, do not
+  introduce new defects into previously tested and functioning areas of the
+  software.
+
+\end{tcolorbox}
+
+
+\begin{flushleft}
+  \begin{minipage}{0.65\linewidth}
+    \renewcommand{\arraystretch}{1.3}
+    \centering
+    \begin{tabularx}{\textwidth}{X X}
+      \toprule
+      \textbf{Defect}                & \textbf{Example}                                               \\
+      \midrule
+      Syntax error                   & Invalid Python syntax                                          \\
+      Incorrect API usage            & Invoking a non-existent method                                 \\
+      Invalid test setup             & Missing dependencies or fixtures                               \\
+      Incorrect test oracle          & Incorrect expected output                                      \\
+      Missing assertions             & Executing code without verifying its behaviour                 \\
+      Redundant tests                & Multiple tests exercising the same behaviour                   \\
+      Implementation-dependent tests & Tests relying unnecessarily on internal implementation details \\
+      \bottomrule
+    \end{tabularx}
+
+  \end{minipage}%
+  \hfill
+  \begin{minipage}{0.3\linewidth}
+    \centering
+    \includegraphics[width=1\linewidth]{content/Parts/images/2026-12-07-12-47-32.png}
+  \end{minipage}
+\end{flushleft}
+
+
+\begin{figure}
+  \centering
+  \includegraphics[width=0.7\linewidth]{content/Parts/images/2026-12-07-13-46-36.png}
+
+\end{figure}
+
+
+\subsection{Mutation Testing}
+
+\begin{flushleft}
+  \begin{minipage}{0.65\linewidth}
+
+    Mutation Analysis is a software testing technique that evaluates the
+    effectiveness of a test suite by introducing small changes (mutations)
+    to the code and checking if the existing test cases can detect these
+    changes.
+
+
+    Mutants represent potential faults in the code, and the goal is to
+    determine whether the test suite can "kill" these mutants by failing
+    when encountering them.
+
+
+    \begin{equation*}
+      \text{Mutation Score} = \frac{\text{Number of killed mutants}}{\text{Total number of mutants}} \times 100
+    \end{equation*}
+
+
+  \end{minipage}%
+  \hfill
+  \begin{minipage}{0.3\linewidth}
+    \centering
+    \includegraphics[width=1\linewidth]{content/Parts/images/2026-12-07-13-45-56.png}
+  \end{minipage}
+\end{flushleft}
+
+
+\subsection{Test Flakiness}
+
+
+\begin{flushleft}
+  \begin{minipage}{0.3\linewidth}
+    Flaky tests are tests that exhibit both passing and failing outcomes
+    across repeated executions of the same software version.
+
+    Their inconsistent behaviour reduces confidence in test results,
+    complicates debugging and increases maintenance effort.
+
+    LLM-generated tests should therefore be evaluated not only for
+    correctness and fault detection capability, but also for execution
+    stability
+  \end{minipage}%
+  \hfill
+  \begin{minipage}{0.65\linewidth}
+    \renewcommand{\arraystretch}{1.3}
+    \centering
+    \begin{tabularx}{\textwidth}{X X}
+      \toprule
+      \textbf{Cause}        & \textbf{Example}                                          \\
+      \midrule
+      Order dependency      & Tests depend on state modified by other tests.            \\
+      Randomness            & Tests rely on uncontrolled random values.                 \\
+      Concurrency           & Race conditions affect execution results.                 \\
+      Timing                & Tests rely on fixed waiting times.                        \\
+      External dependencies & Tests depend on unstable network services or APIs.        \\
+      Resource constraints  & Tests fail when computational resources are insufficient. \\
+      Cause                 & Example                                                   \\
+      \bottomrule
+    \end{tabularx}
+  \end{minipage}
+\end{flushleft}
+
+\subsubsection{Test Flakiness}
+
+How to identify Flaky tests:
+
+\begin{itemize}
+  \item Run Tests Multiple Times: Repeatedly run the same tests to identify
+        those that exhibit inconsistent results.
+  \item Analyze Test Logs: Investigate logs to spot patterns of failure, such
+        as specific environments, dependencies, or conditions that trigger the flakiness.
+\end{itemize}
+
+Threshold for flakiness: there is no universal threshold for what
+counts as a flaky test, but generally:
+
+\begin{itemize}
+  \item A test is flaky if it has a flakiness rate above a certain threshold
+        (for example, 20\%).
+
+  \item A stable test is one where the pass rate is high (say above 80-90\%).
+
+  \item It depends on the context!
+\end{itemize}
+
+
+\subsection{(Developer) Feedback}
+
+\begin{flushleft}
+  \begin{minipage}{0.3\linewidth}
+
+    Human evaluation complements automated testing metrics by
+    assessing properties that are difficult to measure automatically.
+
+    Developers can assess the relevance, correctness, readability and
+    maintainability of generated test cases.
+
+    Checklists and scoring rubrics can be used to improve the consistency
+    and reproducibility of the evaluation.
+  \end{minipage}%
+  \hfill
+  \begin{minipage}{0.65\linewidth}
+    \renewcommand{\arraystretch}{1.3}
+    \centering
+    \begin{tabularx}{\textwidth}{X X}
+      \toprule
+      \textbf{Criterion} & \textbf{Evaluation question}                              \\
+      \midrule
+      Relevance          & Does the test exercise relevant functionality?            \\
+      Oracle correctness & Is the expected behaviour correctly specified?            \\
+      Assertion quality  & Does the test meaningfully verify the expected behaviour? \\
+      Readability        & Is the test easy to understand?                           \\
+      Independence       & Can the test execute independently of other tests?        \\
+      Maintainability    & Can the test be easily modified?                          \\
+      Non-redundancy     & Does the test contribute additional verification?         \\
+      Traceability       & Can the test be linked to relevant requirements?          \\
+      \bottomrule
+    \end{tabularx}
+  \end{minipage}
+\end{flushleft}
+
