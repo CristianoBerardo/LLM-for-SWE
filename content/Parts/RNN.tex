@@ -181,10 +181,10 @@ Then, the loss function is computed and propagated. The gradient of each layer w
 of the sequence). We simply add them up
 
 
-\begin{image}[H]
+\begin{figure}[H]
   \centering
-  \includegraphics[width=1\linewidth]{content/Parts/images/2026-12-28-11-30-26.png}
-\end{image}
+  \includegraphics[width=0.5\linewidth]{content/Parts/images/2026-12-28-11-30-26.png}
+\end{figure}
 
 
 
@@ -226,7 +226,7 @@ of the sequence). We simply add them up
 \section{Problems with RNNs}
 
 \begin{itemize}
-  \item  \textbf{Vanishing & Exploding gradients}. The gradients are computed as a product of many terms. this can make the
+  \item  \textbf{Vanishing \& Exploding gradients}. The gradients are computed as a product of many terms. this can make the
         gradient go to 0, or to infinity!
   \item \textbf{Long-Term Dependency Issues}. The hidden state should keep track of the history of the sequence, but in
         practice it mostly remembers the most recent inputs
@@ -307,9 +307,9 @@ The key components of gated RNNs are:
   \begin{minipage}{0.65\linewidth}
 
     \begin{itemize}
-      \item \textbf{Inputs} (x_t). The input is immediately concatenated to the pervious hidden state
-      \item \textbf{Cell states} (c_t). The cell state passes, with only small changes, through the LSTM cell. It represents the “long-term memory”
-      \item \textbf{Hidden states} (h_t). It depends on both cell state, input and previous hidden state. It represents the “short-term memory”
+      \item \textbf{Inputs} ($x_t$). The input is immediately concatenated to the pervious hidden state
+      \item \textbf{Cell states} ($c_t$). The cell state passes, with only small changes, through the LSTM cell. It represents the “long-term memory”
+      \item \textbf{Hidden states} ($h_t$). It depends on both cell state, input and previous hidden state. It represents the “short-term memory”
     \end{itemize}
 
     No output states: the hidden state
@@ -429,7 +429,7 @@ sequences have the same length
 
 \begin{figure}
   \centering
-  \includegraphics[width=1\linewidth]{content/Parts/images/2026-12-28-12-18-47.png}
+  \includegraphics[width=0.5\linewidth]{content/Parts/images/2026-12-28-12-18-47.png}
 \end{figure}
 
 \subsection{Limitations of Gated RNN}
