@@ -358,43 +358,49 @@ The key components of gated RNNs are:
   0 means "keep nothing", 1 means "keep everything".
 \end{tcolorbox}
 
+\section{Sequence to sequence (seq2seq) tasks}
+
+We have discussed various tasks that consist in mapping an input
+sequence to an output sequence. These tasks are referred to as seq2seq.
+
+We have currently considered situations where input and output
+sequences have the same length
+
+\begin{itemize}
+  \item One RNN step takes 1 input element and produces 1 output element
+  \item One-to-one mapping (between inputs and outputs)
+  \item  In the previous demo (“case correction” problem) we associated, to each
+        lowercase input letter, its correctly cased version
+\end{itemize}
 
 
 
+\begin{flushleft}
+  \begin{minipage}{0.65\linewidth}
+
+    \subsection{Limitations of one-to-one mapping}
+
+    Inputs and outputs may have different
+    lengths. For machine translation tasks, source and
+    destination languages may encode the
+    same sentence with different-length vectors. E.g., for English-to-Italian translactions.
+
+    The LSTM doesn't get to see the entire input sequence until the end.
+
+    We may need to know what happens ahead of
+    time! In the above example, the LSTM needs to know
+    that the words “effettivamente” and “oggi” exist
+    before their English versions appear in the input
+    sequence
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+  \end{minipage}%
+  \hfill
+  \begin{minipage}{0.3\linewidth}
+    \centering
+    \includegraphics[width=1\linewidth]{content/Parts/images/2026-12-28-12-10-49.png}
+  \end{minipage}
+\end{flushleft}
 
 
 \begin{center}
@@ -420,6 +426,24 @@ The key components of gated RNNs are:
     \includegraphics[width=1\linewidth]{content/Parts/images/2026-09-28-11-13-30.png}
   \end{minipage}
 \end{center}
+
+\begin{figure}
+  \centering
+  \includegraphics[width=1\linewidth]{content/Parts/images/2026-12-28-12-18-47.png}
+\end{figure}
+
+\subsection{Limitations of Gated RNN}
+
+Gated RNNs provide workarounds to the problems of vanilla RNNs.
+However, they only marginally improve upon the problems of RNNs
+
+
+\begin{itemize}
+  \item  Difficulties with long sequences are still present. Long-term dependencies still bottlenecked to a single vector. No access to the full input sequence.
+  \item  Gradients still vanish/explode. BPTT still unrolls the recurrent model
+  \item  Added architectural complexity. The LSTM cell introduces additional parameters/gates
+  \item  Still cannot be parallelized
+\end{itemize}
 
 
 
