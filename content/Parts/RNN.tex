@@ -66,7 +66,7 @@ As defined by the number of columns in $W_{in}$.
   \hfill
   \begin{minipage}{0.3\linewidth}
     \centering
-    \includegraphics[width=1\linewidth]{content/Parts/images/2026-10-22-08-40-13.png}
+    \includegraphics[width=0.7\linewidth]{content/Parts/images/2026-10-22-08-40-13.png}
   \end{minipage}
 \end{flushleft}
 
@@ -102,44 +102,316 @@ the info seen so far.
   \hfill
   \begin{minipage}{0.3\linewidth}
     \centering
-    \includegraphics[width=1\linewidth]{content/Parts/images/2026-10-22-08-46-51.png}
+    \includegraphics[width=0.4\linewidth]{content/Parts/images/2026-10-22-08-46-51.png}
   \end{minipage}
 \end{flushleft}
 
-\subsubsection{RNN architecture, unfolded}
+\subsection{RNN architecture, unfolded}
+
+To understand how an RNN handles an input
+sequence, let's consider a step-by-step case.
+
+We feed a lowercase input string to the model (one
+character at a time), and expect the output to be
+the same string, with the correct case.
+
+Input sequence: "you are very kind, mr. holmes, but i cannot do that”
+
+Desired output sequence: "You are very kind, Mr. Holmes, but I cannot do that”
+
+The first state of the RNN say something like: "Remember we just fount ", this is probabilly the beginning of a sentence, should be capitalized.
 
 
+\begin{flushleft}
+  \begin{minipage}{0.65\linewidth}
 
-\section{Inside an RNN}
-We have three dense NN layers. Two input and two output.
+    \section{Inside an RNN}
+    We have three dense NN layers. Two input and two output.
 
-\begin{itemize}
-  \item \textbf{Input layer}: processes the current input,
-        produces a vector with the same dimensionality as the hidden state. Makes the input
-        and the state the same size dimentionality
-  \item \textbf{State layer}: processes the hidden state from
-        the previous step
+    \begin{itemize}
+      \item \textbf{Input layer}: processes the current input,
+            produces a vector with the same dimensionality as the hidden state. Makes the input
+            and the state the same size dimentionality
+      \item \textbf{State layer}: processes the hidden state from
+            the previous step
 
-  \item \textbf{Output layer}: Summed the two vectors and produces
-\end{itemize}
+      \item \textbf{Output layer}: Summed the two vectors and produces
+    \end{itemize}
+
+
+  \end{minipage}%
+  \hfill
+  \begin{minipage}{0.3\linewidth}
+    \centering
+    \includegraphics[width=1\linewidth]{content/Parts/images/2026-12-28-11-26-57.png}
+  \end{minipage}
+\end{flushleft}
 
 \subsection{Weight sharing}
 
+\begin{flushleft}
+  \begin{minipage}{0.65\linewidth}
+
+    \begin{itemize}
+      \item The same model (i.e., same weights!) is applied multiple times throughout the sequence
+      \item The state is used to provide the model with the context of what    happened before
+      \item So if the same context occurs in different moments of the sequence,
+            the    model's behavior will be the same, regardless of position
+      \item No need to learn the same patterns in different positions of the
+            input!
+      \item The model should capitalize the first letter of words after a period,
+            regardless of
+            where it is.
+    \end{itemize}
+
+  \end{minipage}%
+  \hfill
+  \begin{minipage}{0.3\linewidth}
+    \centering
+    \includegraphics[width=1\linewidth]{content/Parts/images/2026-12-28-11-21-24.png}
+  \end{minipage}
+\end{flushleft}
+
 \subsubsection{Backpropagation-through-time}
 
+An RNN is nothing other than a bunch of NNs applied in cascade.
+At training time, we first unfold the RNN across the entire sequence.
+
+Then, the loss function is computed and propagated. The gradient of each layer will have multiple terms (one for each step
+of the sequence). We simply add them up
 
 
-\section{Encoder-decoder architecture}
+\begin{image}[H]
+  \centering
+  \includegraphics[width=1\linewidth]{content/Parts/images/2026-12-28-11-30-26.png}
+\end{image}
 
-Ideally, the model should:
+
+
+\begin{flushleft}
+  \begin{minipage}{0.65\linewidth}
+
+    Although the model is applied multiple times, the weights to be
+    updated are actually the same.
+    The gradient from the various steps are accumulated into a single
+    gradient.
+
+    The gradient descent step is taken once after all gradient
+    contributions are backpropagated (Backpropagation-through-time)
+
+  \end{minipage}%
+  \hfill
+  \begin{minipage}{0.3\linewidth}
+    \centering
+    \includegraphics[width=1\linewidth]{content/Parts/images/2026-12-28-11-31-44.png}
+  \end{minipage}
+\end{flushleft}
+
+
+
+\section{Case correction - RNN demo}
 
 \begin{itemize}
-  \item See the entire sequence before starting generating the output
+  \item Dataset: The Adventures of Sherlock Holmes
+  \item  Input: lowercase version of the sequences
+  \item  Target output: the correctly-cased sequences
+  \item Model: RNN with 32-dimensional hidden state (initial state, all zeros),
+        Adam optimizer, learning rate 0.001
+  \item Input/output encoding: 256-dimensional vector
+  \item Loss function: cross-entropy between predicted probability distribution and
+        correct character
+  \item Training: 10 epochs
 \end{itemize}
+
+\section{Problems with RNNs}
+
+\begin{itemize}
+  \item  \textbf{Vanishing & Exploding gradients}. The gradients are computed as a product of many terms. this can make the
+        gradient go to 0, or to infinity!
+  \item \textbf{Long-Term Dependency Issues}. The hidden state should keep track of the history of the sequence, but in
+        practice it mostly remembers the most recent inputs
+  \item \textbf{Computational inefficiency}. RNNs cannot be parallelized, since the execution of each step depends on the
+        previous one
+\end{itemize}
+
+\subsection{Vanishing and Exploding Gradients}
+
+Remember: gradients are backpropagated by means of the
+chain rule $\frac{\partial f}{\partial x} = \frac{\partial f}{\partial y} \frac{\partial y}{\partial x}$
+
+If a sequence has length N, we will unroll the RNN N times! The gradients will be multiplied backward across "unrolls"
+
+
+\subsection{Vanishing and Exploding Gradients}
+
+If |gradients| are mostly smaller than 1, the gradient will be $\sim 0$, this called \textbf{vanishing gradients}. $0.9^{50} \approx 0.005$
+
+Some activation functions (e.g., sigmoid) also aren't helping, since they have $\sim 0$ derivative almost everywhere.
+
+
+If |gradients| are mostly larger than 1, the gradient will grow to large values. This is called \textbf{exploding gradients}. $1.1^{50} \approx 117.4$
+
+\textbf{Problem}: Gradients shrink (vanishing) or grow (exploding) exponentially during
+backpropagation, leading to very small/large updates to the network weights.
+
+\subsubsection{Long-Term Dependency Issues}
+
+For RNNs, the only way to remember the past is to maintain a hidden state, updated at each time step based on:
+
+\begin{itemize}
+  \item current input
+  \item previous hidden state
+\end{itemize}
+
+Ideally, this hidden state should capture all relevant information from previous time steps
+
+However, for long sequences, earlier steps are forgotten from the hidden state, in favor of the more recent ones:
+
+\begin{itemize}
+  \item The state is updated often, and the RNN has no explicit way of prioritizing/remembering important things from earlier
+  \item Vanishing/exploding gradients make the contribution of earlier inputs less significant
+\end{itemize}
+
+We can devise a “next word prediction” task. At step t, the model predicts what the t+1th word should be.
+
+“The mouse was getting chased by the cat through the big house.
+After a long chase, the cat finally managed to catch the ” ...
+
+The answer is "mouse". However, RNNs struggle with this kind of task, since they “forget” what they saw at earlier stages.
+
+
+\section{Gated RNNs}
+Gated RNNs are a class of RNNs designed to address the \textbf{long-term
+  dependency} and \textbf{gradient issues} of RNNs. Gates used to control the flow of information.
+
+Common types:
+
+\begin{itemize}
+  \item \textbf{LSTM} (Long Short-Term Memory). Introduce gates that manage memory more effectively
+  \item \textbf{GRU} (Gated Recurrent Unit). A simplified version of LSTM with fewer gates but similar effectiveness
+\end{itemize}
+
+The key components of gated RNNs are:
+
+\begin{itemize}
+  \item \textbf{Input Gate}. Controls how much of the new input should influence the current memory
+  \item  \textbf{Forget Gate}. Decides which parts of the previous memory should be forgotten/retained
+  \item \textbf{Output Gate}. Determines (1) how much of the current memory should be passed on to the next time step and (2) how much should be output.
+  \item \textbf{Update Gate} (in GRU).A single gate that combines the functionality of the input and forget gates (makes the architecture simpler)
+\end{itemize}
+
+\subsection{Long Short-Term Memory}
+
+
+\begin{flushleft}
+  \begin{minipage}{0.65\linewidth}
+
+    \begin{itemize}
+      \item \textbf{Inputs} (x_t). The input is immediately concatenated to the pervious hidden state
+      \item \textbf{Cell states} (c_t). The cell state passes, with only small changes, through the LSTM cell. It represents the “long-term memory”
+      \item \textbf{Hidden states} (h_t). It depends on both cell state, input and previous hidden state. It represents the “short-term memory”
+    \end{itemize}
+
+    No output states: the hidden state
+    works as an output - if we want step - by-step results we can further process the current output
+
+
+  \end{minipage}%
+  \hfill
+  \begin{minipage}{0.3\linewidth}
+    \centering
+    \includegraphics[width=1\linewidth]{content/Parts/images/2026-12-28-11-57-37.png}
+  \end{minipage}
+\end{flushleft}
+
+\begin{tcolorbox}
+  \textbf{NOTE:} In the above schema, we summarize a linear layer + nonlinearity with a single orange block. For instance, $\sigma$ indicates a linear
+  layer, followed by a sigmoid (i.e., the block also has learnable parameters)
+\end{tcolorbox}
+
+
+
+\begin{flushleft}
+  \begin{minipage}{0.65\linewidth}
+
+    \subsection{Long Short-Term Memory - gates}
+
+    \begin{itemize}
+      \item \textbf{Forget gate}. Current input + previous hidden state are used to decide how much of the previous cell state should be forgotten.
+      \item  \textbf{Input gate}. Current input + previous hidden state are used to decide how much of the input should be added to the next cell state.
+      \item  \textbf{Output gate}. Current input + previous hidden state are used to decide how much of the cell state should become the new hidden state
+    \end{itemize}
+
+
+  \end{minipage}%
+  \hfill
+  \begin{minipage}{0.3\linewidth}
+    \centering
+    \includegraphics[width=1\linewidth]{content/Parts/images/2026-12-28-12-06-00.png}
+  \end{minipage}
+\end{flushleft}
+
+\begin{tcolorbox}
+  \textbf{NOTE:} When we need to choose how much of something should be
+  passed, we multiply that something with the output of a
+  sigmoid layer, which is bounded in [0,1].
+  0 means "keep nothing", 1 means "keep everything".
+\end{tcolorbox}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 \begin{center}
   \begin{minipage}{0.65\linewidth}
+
+    \section{Encoder-decoder architecture}
+
+    Ideally, the model should:
+
+    \begin{enumerate}
+      \item See the entire sequence before starting generating the output
+      \item Produce a \textbf{state vector} that “encodes” the entire input sequence
+      \item Use the previously mentioned vector to start generating the output
+      \item Be allowed to generate until it decides to stop. I.e., it produces a special token that determines the End of Sequence (EOS)
+    \end{enumerate}
+
+    This architecture is called encoder-decoder
 
   \end{minipage}%
   \hfill

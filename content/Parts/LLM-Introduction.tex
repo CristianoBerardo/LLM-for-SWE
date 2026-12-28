@@ -476,13 +476,9 @@ any weight! Backpropagation is just a fancy word for "using the chain rule"
 
 \subsection{Using the chain rule}
 
-We use the chain rule from calculus
+We use the chain rule from calculus: $f(g(x))' = f'(g(x)) \cdot g'(x)$ or $  \frac{\partial f}{\partial x} = \frac{\partial f}{\partial g} \frac{\partial g}{\partial x}$
 
-\begin{equation*}
-  \frac{\partial f}{\partial x} = \frac{\partial f}{\partial g} \frac{\partial g}{\partial x}
-\end{equation*}
-
-$\\$Other notation caould be $f(g(x))' = f'(g(x)) \cdot g'(x)$
+% $\\$Other notation caould be $f(g(x))' = f'(g(x)) \cdot g'(x)$
 
   And apply it from the end of the computational graph, backwards. Hence the name, backpropagation.
 
@@ -502,9 +498,9 @@ $\\$Other notation caould be $f(g(x))' = f'(g(x)) \cdot g'(x)$
   For instance, we may want to compute $y = wx + b$
   \end{minipage}%
   \hfill
-  \begin{minipage}{0.3\linewidth}
+  \begin{minipage}{0.25\linewidth}
     \centering
-    \includegraphics[width=1\linewidth]{content/Parts/images/2026-09-21-11-02-42.png}
+    \includegraphics[width=0.9\linewidth]{content/Parts/images/2026-09-21-11-02-42.png}
   \end{minipage}
   \end{flushleft}
 
@@ -517,13 +513,7 @@ $\\$Other notation caould be $f(g(x))' = f'(g(x)) \cdot g'(x)$
   \item First, compute the intermediate variable $a = wx$
   \item Then, compute the output variable $z = a + y = wx + y $
   \end{itemize}
-
-
-
-  \begin{flushleft}
-  \begin{minipage}{0.65\linewidth}
-
-  \paragraph{Backpropagation example}
+ \paragraph{Backpropagation example}
 
   Let's say:
 
@@ -532,6 +522,12 @@ $\\$Other notation caould be $f(g(x))' = f'(g(x)) \cdot g'(x)$
   \item Our (weird) model has two parameters, $\theta_1$ and $\theta_2$, and predicts $\theta_1 \theta_2 x$
   \item Our loss function is $L = (\theta_1 \theta_2 x - y)^2$
   \end{itemize}
+
+
+  \begin{flushleft}
+  \begin{minipage}{0.65\linewidth}
+
+ 
 
   We build a computational graph with all operations and intermediate
   variables.
