@@ -137,7 +137,51 @@ Key components
 
 \section{Contrastive learning alignment}
 
-last 3 slide
+The training set for CLIP is characterized by image-text pairs
+
+400M image/text pairs ($x_i^{img}, y_i^{txt}$)
+
+Use image encoding $f_{img}(x_i^{img})$ to encode the image as a vector.
+Use text encoding $f_{txt}(x_i^{txt})$ to encode the text as a vector.
+
+
+Then align embeddings with contrastive learning
+
+\begin{itemize}
+  \item Maximize: $cossim(f_{img}(x_i^{img}), f_{txt}(x_i^{txt}))$
+  \item Minimize: $cossim(f_{img}(x_i^{img}), f_{txt}(x_j^{txt}))$ for $j \neq i$, when $ i \neq j$
+\end{itemize}
+
+In this way, texts are placed close to the corresponding images, and far away from different images
+
+\subsection{CLIP result}
+CLIP is not a generative model.  It can encode text and images, and find
+text-image similarities. Given a set of images, we can encode
+all of them.
+
+Then we can use text queries to
+retrieve the most semantically relevant
+image(s). E.g., given a set of images, find the
+one closest to “a cat chasing a chicken”
+
+\section{LLaVA}
+
+LLaVA (Large Language and Vision Assistant) is an instruction-tuned,
+multimodal LLM.
+
+Uses a ViT to encode the input image into “visual tokens”
+
+The visual tokens are projected (aligned) with a learned matrix W
+
+The visual tokens are
+prepended to the
+language instructions
+(question)
+
+An instruction-tuned
+LLM (Vicuna) is
+tuned to answer
+questions
 
 
 
