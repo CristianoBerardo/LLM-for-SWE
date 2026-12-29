@@ -476,127 +476,104 @@ any weight! Backpropagation is just a fancy word for "using the chain rule"
 
 \subsection{Using the chain rule}
 
-We use the chain rule from calculus: $f(g(x))' = f'(g(x)) \cdot g'(x)$ or $  \frac{\partial f}{\partial x} = \frac{\partial f}{\partial g} \frac{\partial g}{\partial x}$
-
+We use the chain rule from calculus: $f(g(x))' = f'(g(x)) \cdot g'(x)$ or $\frac{\partial f}{\partial x} = \frac{\partial f}{\partial g} \frac{\partial g}{\partial x}$,
 % $\\$Other notation caould be $f(g(x))' = f'(g(x)) \cdot g'(x)$
+and apply it from the end of the computational graph, backwards. Hence the name, backpropagation.
 
-  And apply it from the end of the computational graph, backwards. Hence the name, backpropagation.
+\subsection{Computational graph}
 
-
-  \subsection{Computational graph}
-
-
-  \begin{flushleft}
-  \begin{minipage}{0.65\linewidth}
-
-  A computational graph is a directed graph
+\noindent
+\begin{minipage}[c]{0.64\linewidth}
+  \setlength{\topsep}{2pt}
+  \setlength{\partopsep}{0pt}
+  A computational graph is a directed graph:
   \begin{itemize}
+    \setlength{\itemsep}{1pt}\setlength{\parsep}{0pt}
     \item Each node corresponds to an operation
     \item Each edge represents the flow of data between nodes
   \end{itemize}
-
-  For instance, we may want to compute $y = wx + b$
-  \end{minipage}%
-  \hfill
-  \begin{minipage}{0.25\linewidth}
-    \centering
-    \includegraphics[width=0.9\linewidth]{content/Parts/images/2026-09-21-11-02-42.png}
-  \end{minipage}
-  \end{flushleft}
-
-
-  We start from three variables, $w$, $x$ and $y$. The computational graph performs one
-  operation at a time.
-
-
+  For instance, we may want to compute $y = wx + b$.
+  We start from three variables, $w$, $x$ and $y$. The computational graph performs one operation at a time:
   \begin{itemize}
-  \item First, compute the intermediate variable $a = wx$
-  \item Then, compute the output variable $z = a + y = wx + y $
+    \setlength{\itemsep}{1pt}\setlength{\parsep}{0pt}
+    \item First, compute the intermediate variable $a = wx$
+    \item Then, compute the output variable $z = a + y = wx + y$
   \end{itemize}
- \paragraph{Backpropagation example}
-
-  Let's say:
-
-  \begin{itemize}
-  \item Out dataset has one point ($x, y$)
-  \item Our (weird) model has two parameters, $\theta_1$ and $\theta_2$, and predicts $\theta_1 \theta_2 x$
-  \item Our loss function is $L = (\theta_1 \theta_2 x - y)^2$
-  \end{itemize}
-
-
-  \begin{flushleft}
-  \begin{minipage}{0.65\linewidth}
-
- 
-
-  We build a computational graph with all operations and intermediate
-  variables.
-
-  \begin{itemize}
-  \item $ a = \theta_1 \theta_2$
-  \item $ b = ax = \theta_1 \theta_2 x$
-  \item $c = b - y =  ax - y = \theta_1 \theta_2 x - y$
-  \item $L = c^2 = (b - y)^2 = (ax - y)^2 =  (\theta_1 \theta_2 x - y)^2$
-  \end{itemize}
-
-  \end{minipage}%
-  \hfill
-  \begin{minipage}{0.3\linewidth}
-    \centering
-    \includegraphics[width=1\linewidth]{content/Parts/images/2026-10-18-17-27-05.png}
-  \end{minipage}
-  \end{flushleft}
-
-  \section{Loss functions}
-
-
-
-  \begin{flushleft}
-  \begin{minipage}{0.65\linewidth}
-
-  What loss functin should I use?
-
-  \begin{itemize}
-  \item \textbf{Regression}: Mean Squared Error (MSE), Mean Absolute Error (MAE)
-  \item \textbf{Binary}: Binary Cross Entropy (BCE), the ground truth is $y = \{0, 1\}$ and the predicted value is $\hat{y} = model(x) \in [0, 1]$
-
-
-  \item[] \begin{equation*}
-    \mathcal{L} = -y\log(\hat{y}) - (1-y)\log(1-\hat{y})
-  \end{equation*}
-
-  \item[] Where $y$ is the ground truth, acts as a "selector" of the loss term to be applied.
-
-  \begin{itemize}
-  \item[] $y = 1 \to \mathcal{L} = -\log(\hat{y})$
-  \item[] $y = 0 \to \mathcal{L} = -\log(1-\hat{y})$
-  \end{itemize}
-  \end{itemize}
-
-  \begin{itemize}
-  \item \textbf{Multi-class classification}:
-
-  \begin{itemize}
-  \item  Cross-Entropy
-  \item  Generalization to multiple classes of BCE
-  \item  $yF = 1$ when ground truth is the ith class, 0 otherwise
-  \item  $yF$ plays the same "selector" mechanism as in BCE
-\end{itemize}
-
-\end{itemize}
-
-\begin{equation*}
-  \mathcal{L} = -\sum_{i} y_i \log(\hat{y}_i)
-\end{equation*}
-
-
 \end{minipage}%
 \hfill
-\begin{minipage}{0.3\linewidth}
+\begin{minipage}[c]{0.33\linewidth}
   \centering
-  \includegraphics[width=1\linewidth]{content/Parts/images/2026-10-18-17-30-10.png}
+  \includegraphics[width=\linewidth]{content/Parts/images/2026-09-21-11-02-42.png}
 \end{minipage}
-\end{flushleft}
+
+\medskip
+\noindent
+\begin{minipage}[c]{0.47\linewidth}
+  \setlength{\topsep}{2pt}
+  \setlength{\partopsep}{0pt}
+  \textbf{Backpropagation example.} Let's say:
+  \begin{itemize}
+    \setlength{\itemsep}{1pt}\setlength{\parsep}{0pt}
+    \item Out dataset has one point $(x, y)$
+    \item Our (weird) model has two parameters, $\theta_1$ and $\theta_2$, and predicts $\theta_1 \theta_2 x$
+    \item Our loss function is $L = (\theta_1 \theta_2 x - y)^2$
+  \end{itemize}
+  \vspace{4pt}
+  We build a computational graph with all operations and intermediate variables:
+  \begin{itemize}
+    \setlength{\itemsep}{1pt}\setlength{\parsep}{0pt}
+    \item $a = \theta_1 \theta_2$
+    \item $b = ax = \theta_1 \theta_2 x$
+    \item $c = b - y = ax - y = \theta_1 \theta_2 x - y$
+    \item $L = c^2 = (b - y)^2 = (ax - y)^2 = (\theta_1 \theta_2 x - y)^2$
+  \end{itemize}
+\end{minipage}%
+\hfill
+\begin{minipage}[c]{0.50\linewidth}
+  \centering
+  \includegraphics[width=\linewidth]{content/Parts/images/2026-10-18-17-27-05.png}
+\end{minipage}
+
+\section{Loss functions}
+
+\noindent
+\begin{minipage}[t]{0.68\linewidth}
+  \vspace{0pt}
+  \setlength{\topsep}{2pt}
+  \setlength{\partopsep}{0pt}
+  What loss functin should I use?
+  \begin{itemize}
+    \setlength{\itemsep}{2pt}\setlength{\parsep}{0pt}
+    \item \textbf{Regression}: Mean Squared Error (MSE), Mean Absolute Error (MAE)
+    \item \textbf{Binary}: Binary Cross Entropy (BCE), the ground truth is $y = \{0, 1\}$ and the predicted value is $\hat{y} = \text{model}(x) \in [0, 1]$
+          \par\vspace{3pt}
+          \centerline{$\displaystyle \mathcal{L} = -y\log(\hat{y}) - (1-y)\log(1-\hat{y})$}
+          \par\vspace{3pt}
+          Where $y$ is the ground truth, acts as a ``selector'' of the loss term to be applied:
+          \begin{itemize}
+            \setlength{\itemsep}{1pt}\setlength{\parsep}{0pt}
+            \item[] $y = 1 \to \mathcal{L} = -\log(\hat{y})$
+            \item[] $y = 0 \to \mathcal{L} = -\log(1-\hat{y})$
+          \end{itemize}
+    \item \textbf{Multi-class classification}:
+          \begin{itemize}
+            \setlength{\itemsep}{1pt}\setlength{\parsep}{0pt}
+            \item Cross-Entropy
+            \item Generalization to multiple classes of BCE
+            \item $yF = 1$ when ground truth is the ith class, 0 otherwise
+            \item $yF$ plays the same ``selector'' mechanism as in BCE
+          \end{itemize}
+          \par\vspace{3pt}
+          \centerline{$\displaystyle \mathcal{L} = -\sum_{i} y_i \log(\hat{y}_i)$}
+          \par\vspace{2pt}
+  \end{itemize}
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.29\linewidth}
+  \vspace{0pt}
+  \centering
+  \includegraphics[width=\linewidth]{content/Parts/images/2026-10-18-17-30-10.png}
+\end{minipage}
 
 
 
