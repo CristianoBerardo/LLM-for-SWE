@@ -14,20 +14,15 @@ wery puerfull, but is expencive.
 \begin{center}
   \begin{minipage}{0.65\linewidth}
 
-    We need yellow imputes and the model give us the green outputs.
+    We need yellow input and the model give us the green output.
 
   \end{minipage}%
   \hfill
   \begin{minipage}{0.3\linewidth}
     \centering
-    \includegraphics[width=0.3\linewidth]{content/Parts/images/2026-09-30-11-49-14.png}
+    \includegraphics[width=0.8\linewidth]{content/Parts/images/2026-09-30-11-49-14.png}
   \end{minipage}
 \end{center}
-
-We have two types of inputs:
-\begin{itemize}
-  \item FF - Feed forward
-\end{itemize}
 
 
 \section{Generation the first token}
@@ -265,6 +260,8 @@ vectors are defined as:
   \end{aligned}
 \end{equation*}
 
+
+\vspace{0.5cm}
 where $pos$ is the position of the token we have some dependencies. 10000 is a magic number
 often used in smaller transformer architecture.
 $i$ the position of the dimension we are filling.
@@ -274,12 +271,12 @@ $d_{model}$ is the dimension of the model, how big are the vectors.
 \begin{center}
   \begin{minipage}{0.47\linewidth}
     \centering
-    \includegraphics[width=0.9\linewidth]{content/Parts/images/2026-10-05-08-38-53.png}
+    \includegraphics[width=0.6\linewidth]{content/Parts/images/2026-10-05-08-38-53.png}
   \end{minipage}
   \hfill
   \begin{minipage}{0.47\linewidth}
     \centering
-    \includegraphics[width=0.9\linewidth]{content/Parts/images/2026-10-05-08-39-30.png}
+    \includegraphics[width=0.6\linewidth]{content/Parts/images/2026-10-05-08-39-30.png}
   \end{minipage}
 \end{center}
 
@@ -288,20 +285,19 @@ $d_{model}$ is the dimension of the model, how big are the vectors.
 \end{tcolorbox}
 
 \begin{center}
-  \begin{minipage}{0.65\linewidth}
+  \begin{minipage}{0.49\linewidth}
+
+    \centering
+    \includegraphics[width=0.5\linewidth]{content/Parts/images/2026-10-05-08-52-24.png}
+
 
   \end{minipage}%
   \hfill
-  \begin{minipage}{0.3\linewidth}
+  \begin{minipage}{0.49\linewidth}
     \centering
-    \includegraphics[width=0.3\linewidth]{content/Parts/images/2026-10-05-08-51-52.png}
+    \includegraphics[width=0.5\linewidth]{content/Parts/images/2026-10-05-08-51-52.png}
   \end{minipage}
 \end{center}
-
-\begin{figure}[h!]
-  \centering
-  \includegraphics[width=0.3\linewidth]{content/Parts/images/2026-10-05-08-52-24.png}
-\end{figure}
 
 \subsection{Positional encoding uniqueness}
 The vector for each position is
@@ -375,31 +371,108 @@ results
   \end{minipage}
 \end{center}
 
-\subsection{Classic dictionary lookup}
-A small digression
+
+
+\begin{flushleft}
+  \begin{minipage}{0.65\linewidth}
+    \subsection{Classic dictionary lookup}
+    A small digression
+
+    In a classic dictionary (map, hash) we have
+    key-value pairs and a query.
+    The result is the value associated with the key
+    that matches the query.
+    In this case, there is a single match, so we
+    return the value for a single dictionary
+    entry.
+    What if instead of a 0/1 match, we used a
+    continuous match?
+
+  \end{minipage}%
+  \hfill
+  \begin{minipage}{0.3\linewidth}
+    \centering
+    \includegraphics[width=0.3\linewidth]{content/Parts/images/2026-12-29-11-34-43.png}
+  \end{minipage}
+\end{flushleft}
 
 
 
 
-\subsection{Dot-product attention - Weighted lookup}
 
 
-\subsection{Attention as Keys/Values/Queries}
-We expect to have multiple queries with three seprate "inputs":
+\begin{flushleft}
+  \begin{minipage}{0.65\linewidth}
 
-\begin{itemize}
-  \item Queries: the value to be looked up, we want 1 output fro each query
-  \item Keys: the values to be matched against the queries
-  \item Values: the values associated to each key
-\end{itemize}
+    \subsection{Dot-product attention - Weighted lookup}
 
-This is why the 3-inputs block in the
-transformers' architecture
+
+    We extend the ”classic” lookup by:.
+    Converting key, values, queries into
+    vectors.
+    Now the match is not 0/1 (match/no
+    match), but rather continuous.
+    E.g., dot-product between query and
+    each key to quantify how similary each
+    query is to each key.
+    We weigh each value based on how
+    similar the associated key is to the
+    query
+
+  \end{minipage}%
+  \hfill
+  \begin{minipage}{0.3\linewidth}
+    \centering
+    \includegraphics[width=0.4\linewidth]{content/Parts/images/2026-12-29-11-36-00.png}
+  \end{minipage}
+\end{flushleft}
+
+
+
+
+\begin{flushleft}
+  \begin{minipage}{0.65\linewidth}
+    \subsection{Attention as Keys/Values/Queries}
+    We expect to have multiple queries with three seprate "inputs":
+
+    \begin{itemize}
+      \item \textbf{Queries}: the value to be looked up, we want 1 output fro each query
+      \item \textbf{Keys}: the values to be matched against the queries
+      \item \textbf{Values}: the values associated to each key
+    \end{itemize}
+
+    This is why the 3-inputs block in the
+    transformers' architecture
+
+
+
+  \end{minipage}%
+  \hfill
+  \begin{minipage}{0.3\linewidth}
+    \centering
+    \includegraphics[width=0.6\linewidth]{content/Parts/images/2026-12-29-11-39-26.png}
+  \end{minipage}
+\end{flushleft}
+
 
 \subsection{the 3-inputs block in the transformers' architecture}
 
 How to to compute the attention weights? Since the dot function produce unbounded values,
 we need to normalize them. We can use the softmax.
+
+\subsection{From dot product to weights}
+
+We can use the dot product to quantify the similarity between a
+query and each key.
+This provides un unbounded similarity.
+0 if the vectors are orthogonal.
+No upper bound (depends on the magnitude of the vectors).
+When all dot products are computed between a query and all keys,
+we obtain K similarity values.
+With a softmax, we guarantee that the values are in [0,1] and sum to 1.
+(i.e., “fractions of contributions” to be applied to the sum of values)
+
+
 
 
 \subsection{Packing everything into matrices}
